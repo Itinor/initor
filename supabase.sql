@@ -1,7 +1,7 @@
 -- ===== Estadísticas de Initor =====
 -- Va en el MISMO proyecto de Supabase que miescuela: solo agrega la tabla initor_eventos.
 -- No toca ninguna tabla de miescuela, y el script de miescuela tampoco toca esta.
--- 1. En Supabase: SQL Editor → pega todo esto → cambia TU_CORREO@ejemplo.com por tu correo (abajo) → Run.
+-- 1. En Supabase: SQL Editor → pega todo esto → Run.
 -- 2. Authentication → Users → Add user: crea tu cuenta con ese mismo correo y una contraseña.
 -- 3. Authentication → Sign In / Providers: desactiva "Allow new users to sign up" (así nadie más crea cuentas).
 -- 4. Project Settings → API: copia la URL y la clave "publishable/anon" a js/config.js.
@@ -31,4 +31,4 @@ create policy "cualquiera registra" on public.initor_eventos for insert to anon,
 grant select on public.initor_eventos to authenticated;
 drop policy if exists "solo yo leo" on public.initor_eventos;
 create policy "solo yo leo" on public.initor_eventos for select to authenticated
-  using ((auth.jwt() ->> 'email') = 'TU_CORREO@ejemplo.com');
+  using (lower(auth.jwt() ->> 'email') = lower('C.JH-ez@proton.me'));
