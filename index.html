@@ -424,9 +424,61 @@
             z-index: 1;
             background: #333;
             color: #ccc;
-            text-align: center;
-            padding: 25px;
             font-size: 14px;
+        }
+
+        .pie-contenido {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 30px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .pie-marca {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .pie-marca span { color: #c084fc; }
+
+        .pie-contenido p {
+            margin-top: 8px;
+            line-height: 1.5;
+            max-width: 340px;
+        }
+
+        .contacto h3 {
+            color: white;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .correo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 16px;
+            border-radius: 30px;
+            transition: background 0.2s ease;
+        }
+
+        .correo:hover { background: #a240ff; border-color: #a240ff; }
+        .correo i { font-size: 20px; }
+
+        .pie-final {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: #999;
         }
 
         /* ---------- Celular ---------- */
@@ -450,25 +502,25 @@
     <nav class="navbar">
         <a href="#inicio" class="marca">I<span>nitor</span></a>
         <div class="enlaces">
-            <a href="#inicio">Inicio</a>
-            <a href="#quienes-somos">¿Qué somos?</a>
-            <a href="#que-hacemos">¿Qué hace Initor?</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="quejas.html">Quejas</a>
+            <a href="#inicio" data-evento="Menú: Inicio">Inicio</a>
+            <a href="#quienes-somos" data-evento="Menú: ¿Qué somos?">¿Qué somos?</a>
+            <a href="#que-hacemos" data-evento="Menú: ¿Qué hace Initor?">¿Qué hace Initor?</a>
+            <a href="#proyectos" data-evento="Menú: Proyectos">Proyectos</a>
+            <a href="quejas.html" data-evento="Menú: Quejas">Quejas</a>
             <span class="iconos-nav">
-            <button type="button" id="boton-musica" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button>
-            <a href="registrate.html" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
+            <button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button>
+            <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
         </span>
             <div class="highlight"></div>
         </div>
     </nav>
 
     <!-- Portada -->
-    <header id="inicio" class="container" data-portada>
+    <header id="inicio" class="container" data-portada data-seccion="Portada">
         <div class="text-section">
             <h1>Bienvenidos a <span>Initor</span></h1>
             <p>Desarrollamos software, bases de datos y plataformas seguras pensadas para escuelas y estudiantes. Soluciones simples para mejorar el sistema educativo.</p>
-            <a href="#que-hacemos" class="boton">Ver lo que hacemos</a>
+            <a href="#que-hacemos" class="boton" data-evento="Botón: Ver lo que hacemos">Ver lo que hacemos</a>
         </div>
         <div class="carousel">
             <img src="imagen/imagen1.jpeg" alt="Imagen 1" class="active">
@@ -479,13 +531,13 @@
     </header>
 
     <!-- ¿Qué somos? -->
-    <section id="quienes-somos" class="section blanco">
+    <section id="quienes-somos" class="section blanco" data-seccion="¿Qué somos?">
         <h2 data-revela>¿Qué somos?</h2>
         <p>Initor es un proyecto independiente de desarrollo de software enfocado en la vida escolar. Creamos herramientas para alumnos, maestros, padres de familia y escuelas, con la seguridad y la privacidad como prioridad.</p>
     </section>
 
     <!-- ¿Qué hace Initor? -->
-    <section id="que-hacemos" class="section">
+    <section id="que-hacemos" class="section" data-seccion="¿Qué hace Initor?">
         <h2>¿Qué hace Initor?</h2>
         <p>Estas son las áreas en las que trabajamos. Dale doble clic a cualquiera para ver más.</p>
 
@@ -530,13 +582,13 @@
     </section>
 
     <!-- Nuestros proyectos -->
-    <section id="proyectos" class="section blanco">
+    <section id="proyectos" class="section blanco" data-seccion="Proyectos">
         <h2>Nuestros proyectos</h2>
         <p>Algunos ejemplos reales de lo que hacemos.</p>
 
         <div class="proyecto" data-revela>
             <div class="video-marco">
-                <video src="video/miescuela_recorrido.mp4" poster="video/miescuela_portada.jpg" controls muted playsinline preload="metadata"></video>
+                <video src="video/miescuela_recorrido.mp4" data-video="Recorrido miescuela.com" poster="video/miescuela_portada.jpg" controls muted playsinline preload="metadata"></video>
             </div>
             <div>
                 <h3>miescuela.com</h3>
@@ -553,7 +605,7 @@
 
         <div class="proyecto invertido" data-revela>
             <div class="video-marco">
-                <video src="video/mis_accesos_recorrido.mp4" poster="video/mis_accesos_portada.jpg" controls muted playsinline preload="metadata"></video>
+                <video src="video/mis_accesos_recorrido.mp4" data-video="Recorrido Mis accesos" poster="video/mis_accesos_portada.jpg" controls muted playsinline preload="metadata"></video>
             </div>
             <div>
                 <h3>Mis accesos</h3>
@@ -578,8 +630,19 @@
         <div class="detalle-cuerpo" id="detalle-cuerpo"></div>
     </dialog>
 
-    <footer>
-        © <span id="anio"></span> Initor. Todos los derechos reservados.
+    <footer data-seccion="Contacto">
+        <div class="pie-contenido">
+            <div>
+                <div class="pie-marca">I<span>nitor</span></div>
+                <p>Software, bases de datos y plataformas seguras para la vida escolar.</p>
+            </div>
+            <div class="contacto">
+                <h3>Contáctanos</h3>
+                <!-- Cambia este correo por el tuyo (en los dos lugares: href y texto) -->
+                <a class="correo" href="mailto:contacto@example.com" data-evento="Correo de contacto"><i class='bx bx-envelope'></i>contacto@example.com</a>
+            </div>
+        </div>
+        <div class="pie-final">© <span id="anio"></span> Initor. Todos los derechos reservados. · Esta página cuenta visitas de forma anónima.</div>
     </footer>
 
     <script>
@@ -660,12 +723,13 @@
         function abrirDetalle(clave) {
             const d = DETALLES[clave];
             if (!d) return;
+            if (window.initorEvento) initorEvento('Detalle: ' + d.titulo);
             document.getElementById('detalle-icono').className = 'bx ' + d.icono;
             document.getElementById('detalle-titulo').textContent = d.titulo;
 
             let html = '';
             if (d.video) {
-                html += '<div class="video-marco"><video src="video/miescuela_recorrido.mp4" poster="video/miescuela_portada.jpg" controls muted playsinline autoplay></video></div>';
+                html += '<div class="video-marco"><video src="video/miescuela_recorrido.mp4" data-video="Recorrido miescuela.com" poster="video/miescuela_portada.jpg" controls muted playsinline autoplay></video></div>';
             }
             html += '<p>' + d.texto + '</p>';
             if (d.integrantes) {
@@ -710,5 +774,7 @@
         document.getElementById('anio').textContent = new Date().getFullYear();
     </script>
     <script src="js/ambiente.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/estadisticas.js"></script>
 </body>
 </html>
