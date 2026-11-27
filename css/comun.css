@@ -1,0 +1,114 @@
+/* ===== Estilos compartidos por todas las páginas de Initor ===== */
+
+/* --- Barra de desplazamiento: invisible hasta que te desplazas --- */
+:root {
+    --color-barra: rgba(30, 20, 44, 0.18); /* casi transparente, apenas se distingue */
+}
+
+* {
+    scrollbar-width: thin;                       /* Firefox */
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 0.4s ease;
+}
+
+html.desplazando,
+html.desplazando * {
+    scrollbar-color: var(--color-barra) transparent;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: transparent; border-radius: 8px; }
+html.desplazando::-webkit-scrollbar-thumb,
+html.desplazando *::-webkit-scrollbar-thumb { background: var(--color-barra); }
+
+/* --- Íconos de la barra de navegación (cuenta y música) --- */
+.iconos-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: middle;
+}
+
+.icono-nav {
+    width: 42px;
+    height: 42px;
+    padding: 0 !important;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    display: inline-grid !important;
+    place-items: center;
+    font-size: 28px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.icono-nav:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    transform: scale(1.06);
+}
+
+.icono-musica {
+    font-size: 22px;
+    opacity: 0.7;
+}
+
+.icono-musica.sonando {
+    opacity: 1;
+}
+
+/* --- Aviso de música ambiental --- */
+.aviso-musica {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30, 20, 44, 0.92);
+    color: white;
+    padding: 10px 12px 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.aviso-musica.visible { opacity: 1; transform: none; }
+.aviso-musica i { font-size: 18px; color: #c084fc; }
+
+.aviso-musica button {
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.aviso-musica button:hover { background: rgba(255, 255, 255, 0.28); }
+
+/* --- Secciones que aparecen suavemente al llegar a ellas --- */
+.revela {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.revela.visto {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .revela { opacity: 1; transform: none; transition: none; }
+}

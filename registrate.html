@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión | Initor</title>
+    <link rel="icon" href="imagen/imagen1.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="css/comun.css">
+    <!-- Contenedor del fondo con efecto de ola -->
+    <style>
+        :root { --color-barra: rgba(255, 255, 255, 0.16); } /* barra clara sobre fondo oscuro */
+
+        /* Reset de estilos */
+        * {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+/* Estilo del fondo oscuro con efecto blur */
+body {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    height: 100vh;
+    background: #1e142c; /* lo hace transparente O cambia a otro color si lo deseas */
+    color: #f9f8fa;
+}
+/* Contenedor de las olas */
+.background {
+    position: fixed;
+    z-index: -1;  /* Coloca las olas en el fondo */
+    bottom: 0;  /* Ancla el contenedor en la parte inferior */
+    left: 0;  /* Asegura que ocupe toda la pantalla desde la izquierda */
+    width: 100vw; /* Ocupa todo el ancho del viewport */
+    height: auto; /* Cambia para ocupar toda la altura de la ventana */
+    transform: none; /* Eliminar cualquier transformación adicional */
+}
+
+/* Estilo del SVG */
+.background svg {
+    position: absolute;
+    bottom: 0; /* Posiciona las olas en la parte inferior */
+    left: 0;
+    width: 100%;  /* Asegura que el SVG ocupe el 100% del ancho */
+    height: auto; /* Asegura que el SVG ocupe el 100% del alto */ /*no le has caso si esta s 100% estara volando a la mitad de lapagina */
+    transform-origin: bottom;
+    animation: waveAnimation1 3s infinite linear, waveAnimationVertical1 4s infinite alternate; /* Animación horizontal y vertical para la primera ola */
+}
+
+.background svg:nth-child(2) {
+    opacity: 0.6;
+    animation: waveAnimation2 3s infinite linear reverse, waveAnimationVertical2 4s infinite alternate; /* Animación horizontal y vertical para la segunda ola */
+}
+
+/* Animación de las olas (movimiento horizontal) */
+@keyframes waveAnimation1 {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(30px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes waveAnimation2 {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(-30px); }
+    100% { transform: translateX(0); }
+}
+
+/* Animación de las olas (movimiento vertical, intercalado) */
+@keyframes waveAnimationVertical1 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes waveAnimationVertical2 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Footer */
+footer {
+    position: fixed;  /* Fijar el footer en la parte inferior */
+    bottom: 0;
+    width: 100%;
+    z-index: 0;  /* Hacer que el footer quede debajo de las olas */
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+        /* Estilo de la barra de navegación */
+        .navbar {
+            background-color: rgba(51, 51, 51, 0.8);
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: inline-block;
+        }
+
+        /* Contenedor principal del login */
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 32px;
+            border-radius: 20px;
+            backdrop-filter: blur(38px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 380px;
+            position: relative;  /* Asegura que el contenedor se mantenga encima de las olas */
+            z-index: 1;  /* Asegura que el contenedor esté por encima de las olas */
+        }
+
+        .logo {
+            width: 74px;
+            height: 74px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #a240ff;
+            display: grid;
+            place-items: center;
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        /* Estilo de los campos de entrada */
+        .input-box {
+            width: 100%;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 16px 12px 38px;
+            border-radius: 30px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            caret-color: white;
+            color: white;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+
+        .input-box input::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .input-box i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 14px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* Botón de inicio de sesión */
+        .login-button {
+            width: 100%;
+            padding: 12px 0;
+            background: #a240ff;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .login-button:hover {
+            background: #8735cc;
+        }
+
+        /* Enlaces y textos adicionales */
+        .footer-text {
+            margin-top: 12px;
+        }
+
+        .footer-text a {
+            color: #a240ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+  <!-- Efecto de doble ola -->
+<div class="background">
+    <svg class="wave wave1" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#6a0dad" fill-opacity="1" d="M0,128L48,133.3C96,139,192,149,288,149.3C384,149,480,139,576,133.3C672,128,768,128,864,138.7C960,149,1056,171,1152,160C1248,149,1344,107,1392,85.3L1440,64V320H0Z"></path>
+    </svg>
+    <svg class="wave wave2" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#8a2be2" fill-opacity="0.7" d="M0,192L48,197.3C96,203,192,213,288,213.3C384,213,480,203,576,197.3C672,192,768,192,864,202.7C960,213,1056,235,1152,224C1248,213,1344,171,1392,149.3L1440,128V320H0Z"></path>
+    </svg>
+</div>
+
+<style>
+    .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+    }
+
+    .wave1 {
+        animation: waveAnimation1 6s infinite linear;
+    }
+
+    .wave2 {
+        opacity: 0.6;
+        animation: waveAnimation2 8s infinite linear reverse;
+    }
+
+    @keyframes waveAnimation1 {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(15px); }
+        100% { transform: translateX(0); }
+    }
+
+    @keyframes waveAnimation2 {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(-15px); }
+        100% { transform: translateX(0); }
+    }
+</style>
+    <div class="navbar">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#quienes-somos">¿Qué somos?</a>
+        <a href="index.html#que-hacemos">¿Qué hace Initor?</a>
+        <a href="quejas.html">Quejas</a>
+        <span class="iconos-nav">
+            <button type="button" id="boton-musica" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button>
+            <a href="registrate.html" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
+        </span>
+    </div>
+
+    <div class="container">
+        <div class="logo">I</div>
+        <h2>Bienvenido a Initor</h2>
+        <h3>Accede a tu cuenta</h3>
+
+        <form action="#">
+            <div class="input-box">
+                <input type="text" name="Usuario" placeholder="Usuario" required>
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="Contraseña" placeholder="Contraseña" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <button class="login-button" type="submit">Iniciar sesión</button>
+        </form>
+
+        <p class="footer-text">¿Olvidaste tu contraseña? <a href="#">Recupérala aquí</a></p>
+        <p class="footer-text">¿No tienes cuenta? <a href="#">Regístrate</a></p>
+    </div>
+    <script src="js/ambiente.js"></script>
+</body>
+</html>

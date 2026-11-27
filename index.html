@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initor | Software y sistemas educativos</title>
+    <link rel="icon" href="imagen/imagen1.jpeg" type="image/png">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="css/comun.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Para que la barra fija no tape los títulos */
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #222;
+        }
+
+        /* ---------- Barra de navegación ---------- */
+        .navbar {
+            background-color: #333;
+            padding: 12px 30px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .marca {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .marca span {
+            color: #a240ff;
+        }
+
+        .enlaces {
+            display: flex;
+            gap: 10px;
+            position: relative;
+        }
+
+        .enlaces a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 18px;
+            display: inline-block;
+        }
+
+        .enlaces a:hover {
+            background-color: #555;
+        }
+
+        .highlight {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            width: 0;
+            background-color: #a240ff;
+            transition: all 0.3s ease;
+        }
+
+        /* ---------- Portada con carrusel ---------- */
+        .container {
+            display: flex;
+            min-height: 90vh;
+            transform-origin: top center;
+            will-change: opacity, transform;
+            background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0.6));
+            padding-top: 70px;
+        }
+
+        .text-section {
+            width: 50%;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .text-section h1 {
+            font-size: 44px;
+            margin-bottom: 20px;
+        }
+
+        .text-section h1 span {
+            color: #a240ff;
+        }
+
+        .text-section p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .boton {
+            align-self: flex-start;
+            background: #a240ff;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background: #8735cc;
+        }
+
+        .carousel {
+            width: 50%;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .carousel img.active {
+            opacity: 1;
+        }
+
+        /* ---------- Secciones ---------- */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 90px 50px;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .section > p {
+            font-size: 19px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blanco {
+            background-color: white;
+        }
+
+        /* Tarjetas de servicios */
+        .servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+        }
+
+        .servicio {
+            background: white;
+            border-radius: 14px;
+            padding: 30px 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: left;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .servicio:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .servicio i {
+            font-size: 40px;
+            color: #a240ff;
+            margin-bottom: 14px;
+        }
+
+        .servicio h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .servicio p {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .servicio[data-detalle] {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .servicio:focus-visible {
+            outline: 3px solid #a240ff;
+            outline-offset: 3px;
+        }
+
+        .pista {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 14px;
+            font-size: 12px !important;
+            color: #a240ff !important;
+            opacity: 0.75;
+        }
+
+        .pista i { font-size: 15px !important; margin: 0 !important; color: inherit !important; }
+
+        /* ---------- Ventana de detalle (doble clic) ---------- */
+        dialog.detalle {
+            border: none;
+            border-radius: 18px;
+            padding: 0;
+            width: min(860px, 94vw);
+            max-height: 90vh;
+            overflow: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            margin: auto;
+        }
+
+        dialog.detalle::backdrop {
+            background: rgba(20, 12, 32, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        dialog.detalle[open] {
+            animation: aparecer 0.25s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .detalle-cabeza {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 22px 26px;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1;
+        }
+
+        .detalle-cabeza i.bx:first-child {
+            font-size: 34px;
+            color: #a240ff;
+        }
+
+        .detalle-cabeza h3 {
+            font-size: 24px;
+            flex: 1;
+        }
+
+        .cerrar {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: #f2f2f2;
+            font-size: 24px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .cerrar:hover { background: #e5e5e5; }
+
+        .detalle-cuerpo {
+            padding: 24px 26px 30px;
+            text-align: left;
+        }
+
+        .detalle-cuerpo > p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 18px;
+        }
+
+        .video-marco {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #111;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-marco video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .integrantes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .integrante {
+            background: #f7f4fb;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .integrante h4 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #5b21b6;
+        }
+
+        .integrante h4 i { font-size: 20px; }
+
+        .integrante ul {
+            padding-left: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .lista-detalle {
+            padding-left: 20px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        /* ---------- Nuestros proyectos ---------- */
+        .proyecto {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 36px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            text-align: left;
+        }
+
+        .proyecto h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .proyecto p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 16px;
+        }
+
+        .proyecto + .proyecto {
+            margin-top: 70px;
+        }
+
+        /* El segundo proyecto pone el video a la derecha */
+        .proyecto.invertido {
+            grid-template-columns: 1fr 1.4fr;
+        }
+
+        .proyecto.invertido .video-marco {
+            order: 2;
+        }
+
+        .nota {
+            font-size: 13px !important;
+            color: #888 !important;
+            font-style: italic;
+            margin-top: 12px;
+        }
+
+        .etiqueta.gris {
+            background: #eee;
+            color: #555;
+        }
+
+        .etiquetas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .etiqueta {
+            background: #f3e8ff;
+            color: #6b21a8;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ---------- Pie de página ---------- */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: #333;
+            color: #ccc;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* ---------- Celular ---------- */
+        @media (max-width: 800px) {
+            .navbar { flex-direction: column; gap: 6px; }
+            .enlaces { flex-wrap: wrap; justify-content: center; gap: 0; }
+            .enlaces a { padding: 10px 12px; }
+            .container { flex-direction: column; padding-top: 130px; }
+            .text-section, .carousel { width: 100%; }
+            .text-section { padding: 30px 25px; }
+            .text-section h1 { font-size: 34px; }
+            .carousel { min-height: 320px; }
+            .section { padding: 60px 25px; }
+            .proyecto, .proyecto.invertido { grid-template-columns: 1fr; gap: 20px; }
+            .proyecto.invertido .video-marco { order: 0; }
+            .detalle-cabeza, .detalle-cuerpo { padding-left: 18px; padding-right: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#inicio" class="marca">I<span>nitor</span></a>
+        <div class="enlaces">
+            <a href="#inicio">Inicio</a>
+            <a href="#quienes-somos">¿Qué somos?</a>
+            <a href="#que-hacemos">¿Qué hace Initor?</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="quejas.html">Quejas</a>
+            <span class="iconos-nav">
+            <button type="button" id="boton-musica" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button>
+            <a href="registrate.html" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
+        </span>
+            <div class="highlight"></div>
+        </div>
+    </nav>
+
+    <!-- Portada -->
+    <header id="inicio" class="container" data-portada>
+        <div class="text-section">
+            <h1>Bienvenidos a <span>Initor</span></h1>
+            <p>Desarrollamos software, bases de datos y plataformas seguras pensadas para escuelas y estudiantes. Soluciones simples para mejorar el sistema educativo.</p>
+            <a href="#que-hacemos" class="boton">Ver lo que hacemos</a>
+        </div>
+        <div class="carousel">
+            <img src="imagen/imagen1.jpeg" alt="Imagen 1" class="active">
+            <img src="imagen/imagen2.jpeg" alt="Imagen 2">
+            <img src="imagen/imagen3.jpg" alt="Imagen 3">
+            <img src="imagen/imagen4.jpg" alt="Imagen 4">
+        </div>
+    </header>
+
+    <!-- ¿Qué somos? -->
+    <section id="quienes-somos" class="section blanco">
+        <h2 data-revela>¿Qué somos?</h2>
+        <p>Initor es un proyecto independiente de desarrollo de software enfocado en la vida escolar. Creamos herramientas para alumnos, maestros, padres de familia y escuelas, con la seguridad y la privacidad como prioridad.</p>
+    </section>
+
+    <!-- ¿Qué hace Initor? -->
+    <section id="que-hacemos" class="section">
+        <h2>¿Qué hace Initor?</h2>
+        <p>Estas son las áreas en las que trabajamos. Dale doble clic a cualquiera para ver más.</p>
+
+        <div class="servicios">
+            <div class="servicio" data-revela data-detalle="software" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-code-alt'></i>
+                <h3>Páginas y software</h3>
+                <p>Desarrollo de páginas web y aplicaciones a la medida, que funcionan en computadora y celular.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="datos" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-data'></i>
+                <h3>Bases de datos</h3>
+                <p>Diseño y creación de bases de datos con permisos por rol: cada usuario ve solo lo que le corresponde.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="mensajeria" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-lock-alt'></i>
+                <h3>Mensajería cifrada</h3>
+                <p>Sistemas de mensajes con cifrado de extremo a extremo para que las conversaciones sean privadas.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="educativas" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bxs-school'></i>
+                <h3>Plataformas educativas</h3>
+                <p>Portales específicos para escuelas: calificaciones, tareas, horarios, asistencia y avisos.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="cerrados" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-shield-quarter'></i>
+                <h3>Sistemas cerrados</h3>
+                <p>Plataformas de acceso restringido, solo para los miembros de una institución o comunidad.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="soluciones" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-bulb'></i>
+                <h3>Soluciones simples</h3>
+                <p>Herramientas fáciles de usar que resuelven problemas reales del día a día en la educación.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuestros proyectos -->
+    <section id="proyectos" class="section blanco">
+        <h2>Nuestros proyectos</h2>
+        <p>Algunos ejemplos reales de lo que hacemos.</p>
+
+        <div class="proyecto" data-revela>
+            <div class="video-marco">
+                <video src="video/miescuela_recorrido.mp4" poster="video/miescuela_portada.jpg" controls muted playsinline preload="metadata"></video>
+            </div>
+            <div>
+                <h3>miescuela.com</h3>
+                <p>Plataforma educativa con una sola entrada para todos: cada quien ve lo suyo según su rol y su nivel, desde kínder hasta universidad.</p>
+                <p>Incluye mensajería, calificaciones, tareas, horarios, asistencia, pagos y herramientas para alumnos, profesores, padres de familia y la escuela.</p>
+                <div class="etiquetas">
+                    <span class="etiqueta">Plataforma educativa</span>
+                    <span class="etiqueta">Base de datos</span>
+                    <span class="etiqueta">Mensajería</span>
+                    <span class="etiqueta">Acceso por rol</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="proyecto invertido" data-revela>
+            <div class="video-marco">
+                <video src="video/mis_accesos_recorrido.mp4" poster="video/mis_accesos_portada.jpg" controls muted playsinline preload="metadata"></video>
+            </div>
+            <div>
+                <h3>Mis accesos</h3>
+                <p>Extensión para el navegador Brave que convierte los marcadores en tarjetas con imagen, ordenadas por carpetas y fáciles de encontrar.</p>
+                <p>Filtra por tipo (películas, series, libros, recetas, noticias), busca por nombre, autor, serie o etiqueta, y junta todo lo de una persona en su propia carpeta. Los datos de varias tarjetas se escriben una sola vez, tiene papelera de 30 días y sus ajustes viajan contigo en una USB.</p>
+                <div class="etiquetas">
+                    <span class="etiqueta">Extensión de navegador</span>
+                    <span class="etiqueta">Organización</span>
+                    <span class="etiqueta">Búsqueda y filtros</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventana que se abre con doble clic en una tarjeta -->
+    <dialog id="detalle" class="detalle" aria-labelledby="detalle-titulo">
+        <div class="detalle-cabeza">
+            <i class='bx' id="detalle-icono"></i>
+            <h3 id="detalle-titulo"></h3>
+            <button type="button" class="cerrar" id="detalle-cerrar" aria-label="Cerrar"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="detalle-cuerpo" id="detalle-cuerpo"></div>
+    </dialog>
+
+    <footer>
+        © <span id="anio"></span> Initor. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        // Carrusel de imágenes
+        let index = 0;
+        const images = document.querySelectorAll('.carousel img');
+
+        function showNextImage() {
+            images[index].classList.remove('active');
+            index = (index + 1) % images.length;
+            images[index].classList.add('active');
+        }
+
+        if (images.length > 1) setInterval(showNextImage, 3000);
+
+        // Línea morada debajo del enlace seleccionado
+        const items = document.querySelectorAll('.enlaces > a');
+        const highlight = document.querySelector('.highlight');
+
+        function moveHighlight(item) {
+            highlight.style.width = item.offsetWidth + 'px';
+            highlight.style.left = item.offsetLeft + 'px';
+        }
+
+        items.forEach(item => {
+            item.addEventListener('click', () => moveHighlight(item));
+        });
+
+        // ---------- Detalle de cada servicio (doble clic) ----------
+        const DETALLES = {
+            software: {
+                icono: 'bx-code-alt',
+                titulo: 'Páginas y software',
+                texto: 'Creamos páginas web y aplicaciones a la medida, ligeras y rápidas, que funcionan igual en computadora que en celular y se pueden instalar como app.',
+                lista: ['Páginas informativas y sistemas completos', 'Diseño adaptado a celular', 'Apps instalables (PWA)', 'Código propio, sin depender de plantillas']
+            },
+            datos: {
+                icono: 'bx-data',
+                titulo: 'Bases de datos',
+                texto: 'Diseñamos la base de datos desde cero, con reglas para que cada usuario solo pueda ver y modificar lo que le corresponde.',
+                lista: ['Tablas y relaciones pensadas para tu caso', 'Permisos por rol (alumno, maestro, administración…)', 'Archivos privados', 'Historial de cambios que no se borra']
+            },
+            mensajeria: {
+                icono: 'bx-lock-alt',
+                titulo: 'Mensajería cifrada',
+                texto: 'Los mensajes se cifran en el dispositivo de quien los manda y solo se descifran en el de quien los recibe. El servidor guarda únicamente texto revuelto.',
+                lista: ['Cifrado de extremo a extremo', 'Chats individuales y de grupo', 'Archivos cifrados', 'Código de seguridad para verificar contactos']
+            },
+            educativas: {
+                icono: 'bxs-school',
+                titulo: 'Plataformas educativas',
+                texto: 'Un portal escolar con una sola entrada para todos. Cada integrante de la escuela ve sus propias herramientas, ajustadas a su nivel, de kínder a universidad.',
+                video: true,
+                integrantes: [
+                    { icono: 'bx-user', nombre: 'Alumnos', cosas: ['Calificaciones y horario', 'Tareas y entregas', 'Calendario escolar', 'Mensajes con su profesor'] },
+                    { icono: 'bx-chalkboard', nombre: 'Profesores', cosas: ['Pase de lista', 'Calificar a su manera', 'Revisar entregas', 'Avisos a su grupo'] },
+                    { icono: 'bx-group', nombre: 'Padres de familia', cosas: ['Asistencia de la semana', 'Calificaciones y tareas', 'Mensajes con maestros', 'Colegiaturas'] },
+                    { icono: 'bx-buildings', nombre: 'Escuela', cosas: ['Alumnos y grupos', 'Importar desde Excel', 'Pagos y recordatorios', 'Avisos generales'] }
+                ]
+            },
+            cerrados: {
+                icono: 'bx-shield-quarter',
+                titulo: 'Sistemas cerrados',
+                texto: 'Plataformas privadas: solo entran los miembros verificados de una institución o comunidad, y cada quien con los permisos que le tocan.',
+                lista: ['Registro con verificación', 'Roles y permisos', 'Moderación y reportes', 'Datos que no salen de la comunidad']
+            },
+            soluciones: {
+                icono: 'bx-bulb',
+                titulo: 'Soluciones simples',
+                texto: 'No todo necesita un sistema gigante. Hacemos herramientas pequeñas y fáciles de usar que resuelven un problema concreto del día a día.',
+                lista: ['Calculadoras y graficadoras', 'Generadores de ejercicios', 'Inventarios y control de pedidos', 'Lo que tu escuela necesite']
+            }
+        };
+
+        const ventana = document.getElementById('detalle');
+        const cuerpo = document.getElementById('detalle-cuerpo');
+
+        function abrirDetalle(clave) {
+            const d = DETALLES[clave];
+            if (!d) return;
+            document.getElementById('detalle-icono').className = 'bx ' + d.icono;
+            document.getElementById('detalle-titulo').textContent = d.titulo;
+
+            let html = '';
+            if (d.video) {
+                html += '<div class="video-marco"><video src="video/miescuela_recorrido.mp4" poster="video/miescuela_portada.jpg" controls muted playsinline autoplay></video></div>';
+            }
+            html += '<p>' + d.texto + '</p>';
+            if (d.integrantes) {
+                html += '<div class="integrantes">' + d.integrantes.map(i =>
+                    '<div class="integrante"><h4><i class="bx ' + i.icono + '"></i>' + i.nombre + '</h4><ul>' +
+                    i.cosas.map(c => '<li>' + c + '</li>').join('') + '</ul></div>'
+                ).join('') + '</div>';
+            }
+            if (d.lista) {
+                html += '<ul class="lista-detalle">' + d.lista.map(c => '<li>' + c + '</li>').join('') + '</ul>';
+            }
+            cuerpo.innerHTML = html;
+            ventana.showModal();
+        }
+
+        function cerrarDetalle() {
+            ventana.close();
+        }
+
+        // Al cerrar, se detiene el video
+        ventana.addEventListener('close', () => { cuerpo.innerHTML = ''; });
+        document.getElementById('detalle-cerrar').addEventListener('click', cerrarDetalle);
+        // Clic fuera de la ventana para cerrarla
+        ventana.addEventListener('click', e => { if (e.target === ventana) cerrarDetalle(); });
+
+        document.querySelectorAll('.servicio[data-detalle]').forEach(tarjeta => {
+            tarjeta.addEventListener('dblclick', () => abrirDetalle(tarjeta.dataset.detalle));
+            // En celular: dos toques rápidos
+            let ultimoToque = 0;
+            tarjeta.addEventListener('touchend', e => {
+                const ahora = Date.now();
+                if (ahora - ultimoToque < 350) { e.preventDefault(); abrirDetalle(tarjeta.dataset.detalle); ultimoToque = 0; }
+                else ultimoToque = ahora;
+            });
+            // Con teclado: Enter o espacio
+            tarjeta.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirDetalle(tarjeta.dataset.detalle); }
+            });
+        });
+
+        // Año automático en el pie de página
+        document.getElementById('anio').textContent = new Date().getFullYear();
+    </script>
+    <script src="js/ambiente.js"></script>
+</body>
+</html>

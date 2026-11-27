@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario</title>
+  <style>
+    :root{
+      --bg:#f9fafb; --card:#fff; --text:#111827; --muted:#6b7280; --line:#e5e7eb;
+      --blue:#2563eb; --blue-soft:#dbeafe; --green:#16a34a; --green-soft:#dcfce7;
+      --yellow:#ca8a04; --yellow-soft:#fef9c3; --red:#dc2626; --red-soft:#fee2e2;
+      --orange:#ea580c; --orange-soft:#ffedd5;
+    }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .header-inner{max-width:1320px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    h1{margin:0;font-size:30px;letter-spacing:-.05em}.subtitulo{margin:3px 0 0;color:var(--muted);font-size:14px}
+    button{border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;border-radius:999px;padding:9px 14px;font-weight:700;transition:.18s ease}
+    button:hover{background:#f3f4f6}.guardar{background:#111827;color:white;border-color:#111827}.peligro{background:var(--red-soft);color:var(--red);border-color:transparent}
+    .layout{max-width:1320px;margin:auto;padding:24px}.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+    .resumen-card{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 25px rgba(15,23,42,.04)}
+    .resumen-card span{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.resumen-card strong{font-size:25px;letter-spacing:-.04em}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:24px;align-items:start}
+    .carta{background:var(--card);border:4px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 14px 35px rgba(15,23,42,.08);transition:.2s ease}
+    .carta:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(15,23,42,.12)}
+    .borde-bronce{border-color:transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#92400e,#d97706,#fbbf24) border-box}
+    .borde-plata{border-color:transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#64748b,#cbd5e1,#f8fafc) border-box}
+    .borde-oro{border-color:transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#b45309,#f59e0b,#fde68a) border-box;box-shadow:0 0 0 4px rgba(245,158,11,.08),0 16px 40px rgba(245,158,11,.16)}
+    .borde-diamante{border-color:transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#0891b2,#67e8f9,#e0f2fe) border-box;box-shadow:0 0 0 4px rgba(6,182,212,.08),0 16px 40px rgba(6,182,212,.16)}
+    .borde-complicado{border-color:transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#450a0a,#991b1b,#ef4444) border-box;box-shadow:0 0 0 4px rgba(127,29,29,.08),0 16px 40px rgba(127,29,29,.16)}
+    .imagen{height:220px;background:#f3f4f6;border-bottom:1px solid var(--line);position:relative;overflow:hidden}.imagen img{width:100%;height:100%;object-fit:cover}.sin-imagen{height:100%;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+    .rango{position:absolute;top:13px;left:13px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;backdrop-filter:blur(10px)}
+    .contenido{padding:17px}.top-carta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.top-carta h2{margin:0;font-size:21px;letter-spacing:-.04em}.cliente{color:var(--muted);font-size:14px;margin-top:3px}.acciones{display:flex;gap:7px;flex-shrink:0}.icono{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;background:#f9fafb}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;background:#f3f4f6;color:#374151}.pagado{background:var(--green-soft);color:var(--green)}.abonado{background:var(--yellow-soft);color:var(--yellow)}.no-pagado{background:var(--red-soft);color:var(--red)}.urgente{background:var(--red-soft);color:var(--red)}.alta{background:var(--orange-soft);color:var(--orange)}.media{background:var(--yellow-soft);color:var(--yellow)}.baja{background:var(--green-soft);color:var(--green)}
+    .datos{display:grid;gap:8px;margin:14px 0}.fila{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f3f4f6;padding-bottom:7px;font-size:14px}.fila span{color:var(--muted)}.descripcion{background:#f9fafb;border:1px solid #f1f5f9;border-radius:16px;padding:12px;font-size:14px;color:#374151;line-height:1.45}.estrella{color:#f59e0b;letter-spacing:1px}.fechas{margin-top:12px;padding-top:12px;border-top:1px solid #f3f4f6;color:var(--muted);font-size:12px;display:grid;gap:4px}.cancelado-box{margin-top:12px;padding:12px;background:var(--red-soft);color:var(--red);border-radius:16px;font-size:13px;display:grid;gap:8px}
+    .carta-agregar{min-height:540px;border-radius:26px;padding:18px;cursor:pointer;display:flex;flex-direction:column;transition:.25s ease;background:rgba(255,255,255,.28);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.65);box-shadow:0 18px 45px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.65)}
+    .carta-agregar:hover{background:rgba(255,255,255,.42);transform:translateY(-5px);box-shadow:0 26px 60px rgba(15,23,42,.12),inset 0 1px 0 rgba(255,255,255,.75)}
+    .agregar-imagen{height:220px;border-radius:20px;display:grid;place-items:center;margin-bottom:18px;background:rgba(255,255,255,.22);border:1px solid rgba(229,231,235,.55)}.mas{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.45);color:var(--blue);border:1px solid rgba(37,99,235,.22);font-size:46px;font-weight:300;line-height:1;box-shadow:0 10px 25px rgba(37,99,235,.12),inset 0 1px 0 rgba(255,255,255,.9);transition:.25s ease}.carta-agregar:hover .mas{background:rgba(37,99,235,.08);color:#1d4ed8;transform:scale(1.06)}
+    .fantasma{height:14px;border-radius:999px;background:rgba(209,213,219,.45);margin-bottom:10px}.fantasma.titulo{height:20px;width:75%;background:rgba(37,99,235,.16)}.fantasma.media{width:65%}.fantasma.corta{width:42%}.texto-agregar{margin-top:auto;text-align:center}.texto-agregar h2{margin:0;font-size:21px}.texto-agregar p{margin:8px 0 0;color:var(--muted);font-size:14px}
+    .carta-form{background:white;border-radius:26px;overflow:hidden;border:4px solid var(--blue);box-shadow:0 18px 45px rgba(37,99,235,.16)}.form-imagen{height:220px;background:#eff6ff;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}.form-imagen img{width:100%;height:100%;object-fit:cover}.form-imagen label{color:var(--blue);font-weight:800;cursor:pointer;text-align:center}.formulario{padding:17px;display:grid;gap:11px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:14px;outline:none;background:white}textarea{min-height:82px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}.doble{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acciones-form{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+    .grafica-panel{display:none;margin-top:28px;background:white;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 12px 35px rgba(15,23,42,.05)}.grafica-panel.activo{display:block}.grafica-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}.grafica-header h2{margin:0;font-size:22px;letter-spacing:-.04em}.grafica-header p{margin:4px 0 0;color:var(--muted);font-size:14px}canvas{width:100%;height:310px}
+    @media(max-width:850px){.resumen{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.header-inner{flex-direction:column;align-items:flex-start}.layout{padding:14px}.resumen,.grid{grid-template-columns:1fr}.doble{grid-template-columns:1fr}.grafica-header{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header><div class="header-inner"><div><h1>Inventario</h1><p class="subtitulo">Cartas de proyectos, pagos y clientes.</p></div><button onclick="toggleGraficas()">Ver gráficas</button></div></header>
+  <main class="layout">
+    <section class="resumen" id="resumen"></section>
+    <section class="grid" id="grid"></section>
+    <section class="grafica-panel" id="graficaPanel"><div class="grafica-header"><div><h2>Pedidos por mes</h2><p>Resumen visual de proyectos registrados.</p></div></div><canvas id="grafica"></canvas></section>
+  </main>
+  <script>
+    const STORAGE_KEY = "inventario_validado_v1";
+    let proyectos = cargarProyectos();
+    let modoCrear = false;
+    let editandoId = null;
+    let imagenTemporal = "";
+    limpiarCanceladosAntiguos();
+    renderizar();
+
+    function idNuevo(){ return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+    function hoy(){ return new Date().toISOString().split("T")[0]; }
+    function dinero(valor){ return new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(Number(valor)||0); }
+    function fechaBonita(fecha){ if(!fecha) return "Sin fecha"; return new Date(fecha+"T00:00:00").toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}); }
+    function limpiar(texto){ return String(texto||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
+
+    function cargarProyectos(){
+      const guardado = localStorage.getItem(STORAGE_KEY);
+      if(guardado) return JSON.parse(guardado);
+      const ejemplos = [
+        {id:idNuevo(),nombre:"Emotes para Twitch",cliente:"Pepito",descripcion:"Quiere 3 emotes: emocionado, enojado y haciendo pucheros.",precio:500,pagado:260,estado:"Boceto",prioridad:"Alta",dificultad:"Media",fechaInicio:hoy(),fechaEntrega:"2026-06-30",fechaModificacion:hoy(),imagen:"",pagoTiempo:3,comunicacion:4,noRegatea:2,buenPlazo:4,eventoNegativo:"regateo",fechaCancelacion:""},
+        {id:idNuevo(),nombre:"Retrato estilo cómic metálico",cliente:"Mariana",descripcion:"Realismo de metal con estilo cómic. Debe verse detallado, pero no completamente realista.",precio:1200,pagado:1200,estado:"Terminado",prioridad:"Media",dificultad:"Difícil",fechaInicio:hoy(),fechaEntrega:"2026-06-25",fechaModificacion:hoy(),imagen:"",pagoTiempo:5,comunicacion:5,noRegatea:5,buenPlazo:5,eventoNegativo:"ninguno",fechaCancelacion:""},
+        {id:idNuevo(),nombre:"Avatar para canal",cliente:"Luis",descripcion:"Pidió avatar para redes, pero canceló después del boceto inicial.",precio:400,pagado:0,estado:"Cancelado",prioridad:"Baja",dificultad:"Fácil",fechaInicio:"2026-06-05",fechaEntrega:"2026-06-15",fechaModificacion:"2026-06-08",imagen:"",pagoTiempo:1,comunicacion:2,noRegatea:1,buenPlazo:2,eventoNegativo:"noPago",fechaCancelacion:"2026-06-08"}
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ejemplos));
+      return ejemplos;
+    }
+    function guardarLocal(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(proyectos)); }
+    function estadoPago(p){ if(Number(p.pagado)<=0) return "No pagado"; if(Number(p.pagado)<Number(p.precio)) return "Abonado"; return "Pagado"; }
+    function clasePago(pago){ if(pago==="Pagado") return "pagado"; if(pago==="Abonado") return "abonado"; return "no-pagado"; }
+    function clasePrioridad(prioridad){ if(prioridad==="Urgente") return "urgente"; if(prioridad==="Alta") return "alta"; if(prioridad==="Media") return "media"; return "baja"; }
+    function puntosCliente(p){
+      let puntos=0; const precio=Number(p.precio)||0; const pagado=Number(p.pagado)||0; const porcentaje=precio>0 ? pagado/precio : 0;
+      if(porcentaje>=0.5) puntos+=1; if(porcentaje>=1) puntos+=2;
+      if(Number(p.pagoTiempo)>=4) puntos+=1; if(Number(p.comunicacion)>=4) puntos+=1; if(Number(p.noRegatea)>=4) puntos+=1; if(Number(p.buenPlazo)>=4) puntos+=1;
+      if(p.eventoNegativo==="regateo") puntos-=1; if(p.eventoNegativo==="cancelacion") puntos-=2; if(p.eventoNegativo==="noPago") puntos-=5; if(p.eventoNegativo==="muchosCambios") puntos-=2;
+      if(p.estado==="Cancelado") puntos-=2; return puntos;
+    }
+    function rangoCliente(puntos){
+      if(puntos<=-5) return {texto:"Complicado", clase:"borde-complicado"};
+      if(puntos<=1) return {texto:"Bronce", clase:"borde-bronce"};
+      if(puntos<=4) return {texto:"Bronce +", clase:"borde-bronce"};
+      if(puntos<=7) return {texto:"Plata", clase:"borde-plata"};
+      if(puntos<=11) return {texto:"Oro", clase:"borde-oro"};
+      return {texto:"Diamante", clase:"borde-diamante"};
+    }
+    function estrellas(n){ let r=""; for(let i=1;i<=5;i++){ r += i<=Number(n) ? "★" : "☆"; } return r; }
+    function renderizar(){ renderResumen(); renderGrid(); dibujarGrafica(); }
+    function renderResumen(){
+      const total=proyectos.length;
+      const cobrado=proyectos.reduce(function(s,p){return s+Number(p.pagado||0);},0);
+      const pendiente=proyectos.reduce(function(s,p){return s+Math.max(Number(p.precio||0)-Number(p.pagado||0),0);},0);
+      const pagados=proyectos.filter(function(p){return estadoPago(p)==="Pagado";}).length;
+      document.getElementById("resumen").innerHTML = '<article class="resumen-card"><span>Pedidos</span><strong>'+total+'</strong></article><article class="resumen-card"><span>Cobrado</span><strong>'+dinero(cobrado)+'</strong></article><article class="resumen-card"><span>Pendiente</span><strong>'+dinero(pendiente)+'</strong></article><article class="resumen-card"><span>Pagados</span><strong>'+pagados+'</strong></article>';
+    }
+    function renderGrid(){
+      const grid=document.getElementById("grid"); grid.innerHTML="";
+      proyectos.forEach(function(p){ grid.appendChild(editandoId===p.id ? crearFormulario(p) : crearCarta(p)); });
+      grid.appendChild(modoCrear ? crearFormulario(null) : crearCartaAgregar());
+    }
+    function crearCarta(p){
+      const puntos=puntosCliente(p); const rango=rangoCliente(puntos); const pago=estadoPago(p); const pendiente=Math.max(Number(p.precio)-Number(p.pagado),0);
+      const carta=document.createElement("article"); carta.className="carta "+rango.clase;
+      const imagenHTML = p.imagen ? '<img src="'+p.imagen+'" alt="'+limpiar(p.nombre)+'">' : '<div class="sin-imagen">Sin imagen</div>';
+      const canceladoHTML = p.estado==="Cancelado" ? '<div class="cancelado-box"><strong>Proyecto cancelado</strong><span>Se puede borrar ahora o se eliminará automáticamente después de 30 días.</span><button class="peligro" onclick="borrarProyecto(\''+p.id+'\')">Borrar ahora</button></div>' : '';
+      carta.innerHTML = '<div class="imagen">'+imagenHTML+'<div class="rango">'+rango.texto+' · '+puntos+' pts</div></div><div class="contenido"><div class="top-carta"><div><h2>'+limpiar(p.nombre)+'</h2><div class="cliente">Cliente: '+limpiar(p.cliente)+'</div></div><div class="acciones"><button class="icono" onclick="editarProyecto(\''+p.id+'\')">✎</button><button class="icono" onclick="borrarProyecto(\''+p.id+'\')">×</button></div></div><div class="chips"><span class="chip '+clasePago(pago)+'">'+pago+'</span><span class="chip '+clasePrioridad(p.prioridad)+'">'+limpiar(p.prioridad)+'</span><span class="chip">'+limpiar(p.estado)+'</span><span class="chip">'+limpiar(p.dificultad)+'</span></div><div class="datos"><div class="fila"><span>Precio</span><strong>'+dinero(p.precio)+'</strong></div><div class="fila"><span>Pagado</span><strong>'+dinero(p.pagado)+'</strong></div><div class="fila"><span>Pendiente</span><strong>'+dinero(pendiente)+'</strong></div></div><div class="descripcion">'+limpiar(p.descripcion||"Sin descripción.")+'</div><div class="datos"><div class="fila"><span>Pago a tiempo</span><strong class="estrella">'+estrellas(p.pagoTiempo)+'</strong></div><div class="fila"><span>Comunicación</span><strong class="estrella">'+estrellas(p.comunicacion)+'</strong></div><div class="fila"><span>No regatea</span><strong class="estrella">'+estrellas(p.noRegatea)+'</strong></div><div class="fila"><span>Buen plazo</span><strong class="estrella">'+estrellas(p.buenPlazo)+'</strong></div></div><div class="fechas"><span>Inicio: '+fechaBonita(p.fechaInicio)+'</span><span>Entrega: '+fechaBonita(p.fechaEntrega)+'</span><span>Última modificación: '+fechaBonita(p.fechaModificacion)+'</span></div>'+canceladoHTML+'</div>';
+      return carta;
+    }
+    function crearCartaAgregar(){
+      const carta=document.createElement("article"); carta.className="carta-agregar"; carta.title="Doble clic para crear una nueva carta";
+      carta.ondblclick=function(){ modoCrear=true; editandoId=null; imagenTemporal=""; renderizar(); };
+      carta.innerHTML='<div class="agregar-imagen"><div class="mas">+</div></div><div class="fantasma titulo"></div><div class="fantasma media"></div><div class="fantasma corta"></div><div style="height:18px"></div><div class="fantasma"></div><div class="fantasma"></div><div class="fantasma media"></div><div class="texto-agregar"><h2>Nueva carta</h2><p>Doble clic para agregar un proyecto.</p></div>';
+      return carta;
+    }
+    function crearFormulario(p){
+      const esEdicion = p !== null; if(esEdicion){ imagenTemporal = imagenTemporal || p.imagen || ""; }
+      const carta=document.createElement("article"); carta.className="carta-form";
+      const imagenHTML = imagenTemporal ? '<img src="'+imagenTemporal+'" alt="Vista previa">' : '<label>Subir imagen<input type="file" accept="image/*" hidden onchange="cargarImagen(event)"></label>';
+      const inputImagen = imagenTemporal ? '<div style="padding:10px 17px 0"><input type="file" accept="image/*" onchange="cargarImagen(event)"></div>' : '';
+      carta.innerHTML = '<div class="form-imagen" id="previewImagen">'+imagenHTML+'</div>'+inputImagen+'<form class="formulario" onsubmit="guardarProyecto(event, \''+(esEdicion?p.id:"")+'\')"><input name="nombre" required placeholder="Nombre del proyecto" value="'+(esEdicion?limpiar(p.nombre):"")+'"><input name="cliente" required placeholder="Cliente" value="'+(esEdicion?limpiar(p.cliente):"")+'"><textarea name="descripcion" placeholder="Descripción">'+(esEdicion?limpiar(p.descripcion):"")+'</textarea><div class="doble"><input name="precio" type="number" min="0" step="0.01" required placeholder="Precio" value="'+(esEdicion?p.precio:"")+'"><input name="pagado" type="number" min="0" step="0.01" required placeholder="Pagado" value="'+(esEdicion?p.pagado:"0")+'"></div><div class="doble"><select name="estado">'+opciones(["Pendiente","Boceto","En proceso","En revisión","Terminado","Entregado","Cancelado"],esEdicion?p.estado:"Pendiente")+'</select><select name="prioridad">'+opciones(["Baja","Media","Alta","Urgente"],esEdicion?p.prioridad:"Media")+'</select></div><div class="doble"><select name="dificultad">'+opciones(["Fácil","Media","Difícil","Muy difícil"],esEdicion?p.dificultad:"Media")+'</select><input name="fechaEntrega" type="date" value="'+(esEdicion?(p.fechaEntrega||""):"")+'"></div><div class="doble"><select name="pagoTiempo">'+opcionesEstrellas(esEdicion?p.pagoTiempo:5)+'</select><select name="comunicacion">'+opcionesEstrellas(esEdicion?p.comunicacion:5)+'</select></div><div class="doble"><select name="noRegatea">'+opcionesEstrellas(esEdicion?p.noRegatea:5)+'</select><select name="buenPlazo">'+opcionesEstrellas(esEdicion?p.buenPlazo:5)+'</select></div><select name="eventoNegativo">'+opcionesEvento(esEdicion?p.eventoNegativo:"ninguno")+'</select><div class="acciones-form"><button type="button" onclick="cancelarFormulario()">Cancelar</button><button type="submit" class="guardar">Guardar</button></div></form>';
+      return carta;
+    }
+    function opciones(lista, actual){ return lista.map(function(item){ return '<option '+(item===actual?'selected':'')+'>'+item+'</option>'; }).join(''); }
+    function opcionesEstrellas(actual){ let html=''; for(let i=1;i<=5;i++){ html += '<option value="'+i+'" '+(Number(actual)===i?'selected':'')+'>'+i+' estrella'+(i>1?'s':'')+'</option>'; } return html; }
+    function opcionesEvento(actual){
+      const eventos=[{valor:"ninguno",texto:"Sin evento negativo"},{valor:"regateo",texto:"Regateó mucho"},{valor:"cancelacion",texto:"Canceló pedido"},{valor:"noPago",texto:"No pagó"},{valor:"muchosCambios",texto:"Pidió muchos cambios fuera del acuerdo"}];
+      return eventos.map(function(e){ return '<option value="'+e.valor+'" '+(e.valor===actual?'selected':'')+'>'+e.texto+'</option>'; }).join('');
+    }
+    function cargarImagen(event){
+      const archivo=event.target.files[0]; if(!archivo) return; const lector=new FileReader();
+      lector.onload=function(e){ imagenTemporal=e.target.result; const preview=document.getElementById("previewImagen"); if(preview){ preview.innerHTML='<img src="'+imagenTemporal+'" alt="Vista previa">'; } };
+      lector.readAsDataURL(archivo);
+    }
+    function guardarProyecto(event, id){
+      event.preventDefault(); const form=event.target; const datos=new FormData(form); const estado=datos.get("estado");
+      const base={nombre:datos.get("nombre").trim(),cliente:datos.get("cliente").trim(),descripcion:datos.get("descripcion").trim(),precio:Number(datos.get("precio")),pagado:Number(datos.get("pagado")),estado:estado,prioridad:datos.get("prioridad"),dificultad:datos.get("dificultad"),fechaEntrega:datos.get("fechaEntrega"),fechaModificacion:hoy(),imagen:imagenTemporal,pagoTiempo:Number(datos.get("pagoTiempo")),comunicacion:Number(datos.get("comunicacion")),noRegatea:Number(datos.get("noRegatea")),buenPlazo:Number(datos.get("buenPlazo")),eventoNegativo:datos.get("eventoNegativo")};
+      if(id){ proyectos = proyectos.map(function(p){ if(p.id!==id) return p; return Object.assign({}, p, base, {fechaCancelacion: estado==="Cancelado" ? (p.fechaCancelacion || hoy()) : ""}); }); }
+      else{ proyectos.unshift(Object.assign({id:idNuevo()}, base, {fechaInicio:hoy(), fechaCancelacion: estado==="Cancelado" ? hoy() : ""})); }
+      modoCrear=false; editandoId=null; imagenTemporal=""; guardarLocal(); renderizar();
+    }
+    function editarProyecto(id){ modoCrear=false; editandoId=id; const p=proyectos.find(function(x){return x.id===id;}); imagenTemporal=p ? (p.imagen||"") : ""; renderizar(); }
+    function cancelarFormulario(){ modoCrear=false; editandoId=null; imagenTemporal=""; renderizar(); }
+    function borrarProyecto(id){ if(!confirm("¿Seguro que quieres borrar esta carta?")) return; proyectos=proyectos.filter(function(p){return p.id!==id;}); guardarLocal(); renderizar(); }
+    function limpiarCanceladosAntiguos(){
+      const ahora=new Date(); proyectos=proyectos.filter(function(p){ if(p.estado!=="Cancelado") return true; if(!p.fechaCancelacion) return true; const f=new Date(p.fechaCancelacion+"T00:00:00"); const dias=(ahora-f)/(1000*60*60*24); return dias<30; }); guardarLocal();
+    }
+    function toggleGraficas(){ const panel=document.getElementById("graficaPanel"); panel.classList.toggle("activo"); dibujarGrafica(); }
+    function dibujarGrafica(){
+      const canvas=document.getElementById("grafica"); if(!canvas) return; const ctx=canvas.getContext("2d"); const rect=canvas.getBoundingClientRect(); const dpr=window.devicePixelRatio||1;
+      canvas.width=rect.width*dpr; canvas.height=rect.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,rect.width,rect.height);
+      const conteo={}; proyectos.forEach(function(p){ const mes=(p.fechaInicio||hoy()).slice(0,7); conteo[mes]=(conteo[mes]||0)+1; });
+      const labels=Object.keys(conteo).sort(); const valores=labels.map(function(l){return conteo[l];}); const ancho=rect.width; const alto=rect.height;
+      const pi=44, pd=24, pa=34, pb=46; const areaAncho=ancho-pi-pd; const areaAlto=alto-pa-pb; const maximo=Math.max.apply(null, valores.concat([1])); const pasos=4;
+      ctx.font="12px system-ui"; ctx.lineWidth=1;
+      for(let i=0;i<=pasos;i++){ const valor=Math.round((maximo/pasos)*i); const y=pa+areaAlto-(areaAlto/pasos)*i; ctx.strokeStyle="#eef2f7"; ctx.beginPath(); ctx.moveTo(pi,y); ctx.lineTo(ancho-pd,y); ctx.stroke(); ctx.fillStyle="#9ca3af"; ctx.textAlign="right"; ctx.fillText(valor,pi-10,y+4); }
+      if(labels.length===0){ ctx.fillStyle="#6b7280"; ctx.textAlign="center"; ctx.font="14px system-ui"; ctx.fillText("No hay datos para mostrar",ancho/2,alto/2); return; }
+      const espacio=areaAncho/labels.length; const barraAncho=Math.min(54,espacio*0.55);
+      valores.forEach(function(valor,index){ const altoBarra=(areaAlto*valor)/maximo; const x=pi+index*espacio+(espacio-barraAncho)/2; const y=pa+areaAlto-altoBarra; const grad=ctx.createLinearGradient(0,y,0,y+altoBarra); grad.addColorStop(0,"#2563eb"); grad.addColorStop(1,"#93c5fd"); ctx.fillStyle=grad; barraRedondeada(ctx,x,y,barraAncho,altoBarra,10); ctx.fill(); ctx.fillStyle="#111827"; ctx.textAlign="center"; ctx.font="700 12px system-ui"; ctx.fillText(valor,x+barraAncho/2,y-8); ctx.fillStyle="#6b7280"; ctx.font="12px system-ui"; ctx.fillText(labels[index],x+barraAncho/2,alto-18); });
+    }
+    function barraRedondeada(ctx,x,y,w,h,r){ const radio=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+radio,y); ctx.lineTo(x+w-radio,y); ctx.quadraticCurveTo(x+w,y,x+w,y+radio); ctx.lineTo(x+w,y+h); ctx.lineTo(x,y+h); ctx.lineTo(x,y+radio); ctx.quadraticCurveTo(x,y,x+radio,y); ctx.closePath(); }
+  </script>
+</body>
+</html>

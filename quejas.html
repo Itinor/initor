@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quejas | Initor</title>
+
+        <!-- Aquí agregamos el link del ícono -->
+        <link rel="icon" href="imagen/imagen1.jpeg" type="image/jpeg">
+
+        <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="css/comun.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            text-align: center;
+            padding-top: 60px; /* Ajustar el espacio para que no se tape el título */
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            padding-top: 20px;
+        }
+
+        /* Barra de navegación */
+        .navbar {
+            background-color: #333;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .navbar a:hover {
+            background-color: #555;
+        }
+
+        .h1-container h1 {
+             text-align: center;
+             margin-top: 20px;
+             padding: 30px;
+             max-width: 600px;
+             margin-left: auto;
+             margin-right: auto;
+            }
+
+        /* Contenedor de quejas */
+        .queja-container {
+            margin-top: 30px; /* Ajustar para que el contenido no quede cubierto por la barra */
+            text-align: left;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .queja-item {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .queja-item.selected {
+            border-left: 5px solid #007BFF;
+        }
+
+        .queja-item:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Formulario de queja */
+        .form-queja {
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-queja input, .form-queja textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-queja button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .form-queja button:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <div class="navbar">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#quienes-somos">¿Qué somos?</a>
+        <a href="index.html#que-hacemos">¿Qué hace Initor?</a>
+        <a href="quejas.html">Quejas</a>
+        <span class="iconos-nav">
+            <button type="button" id="boton-musica" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button>
+            <a href="registrate.html" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
+        </span>
+    </div>
+    
+    <div class="h1-container">
+    <h1>Enviar Queja</h1>
+    </div>
+
+
+    <!-- Contenedor de quejas -->
+    <div class="queja-container">
+        <!-- Queja 1 -->
+        <div class="queja-item" onclick="selectQueja(this, 'Queja sobre la calidad del producto: Ha recibido productos que no cumplen con las expectativas de calidad.')">
+            <h3>Queja sobre la calidad del producto</h3>
+            <p>Ha recibido productos que no cumplen con las expectativas de calidad.</p>
+        </div>
+
+        <!-- Queja 2 -->
+        <div class="queja-item" onclick="selectQueja(this, 'Retraso en el envío: El pedido llegó después del tiempo estimado de entrega.')">
+            <h3>Retraso en el envío</h3>
+            <p>El pedido llegó después del tiempo estimado de entrega.</p>
+        </div>
+
+        <!-- Queja 3 -->
+        <div class="queja-item" onclick="selectQueja(this, 'Problema con el servicio de atención al cliente: El servicio de atención al cliente no resolvió mi problema de manera satisfactoria.')">
+            <h3>Problema con el servicio de atención al cliente</h3>
+            <p>El servicio de atención al cliente no resolvió mi problema de manera satisfactoria.</p>
+        </div>
+
+        <!-- Queja 4 -->
+        <div class="queja-item" onclick="selectQueja(this, 'Error en la factura: La factura no coincide con los productos o servicios solicitados.')">
+            <h3>Error en la factura</h3>
+            <p>La factura no coincide con los productos o servicios solicitados.</p>
+        </div>
+
+        <!-- Queja 5 -->
+        <div class="queja-item" onclick="selectQueja(this, 'Error en el sistema: La plataforma presentó una falla o no funciona como debería.')">
+            <h3>Error en el sistema</h3>
+            <p>La plataforma presentó una falla o no funciona como debería.</p>
+        </div>
+    </div>
+
+    <!-- Formulario de queja -->
+    <div class="form-queja" id="form-queja">
+        <h2>Escribe tu queja</h2>
+        <form action="#">
+            <input type="text" placeholder="Tu nombre" required>
+            <input type="email" placeholder="Tu correo electrónico" required>
+            <textarea id="queja-texto" rows="4" placeholder="Escribe tu queja aquí..." required></textarea>
+            <button type="submit">Enviar Queja</button>
+        </form>
+    </div>
+
+    <script>
+function selectQueja(elemento, queja) {
+    // Poner la queja seleccionada en el área de texto
+    document.getElementById("queja-texto").value = queja;
+
+    // Resaltar la queja seleccionada
+    const quejas = document.querySelectorAll('.queja-item');
+    quejas.forEach(item => {
+        item.classList.remove('selected'); // Eliminar la clase de cualquier queja previamente seleccionada
+    });
+
+    // Agregar la clase 'selected' a la queja clickeada
+    elemento.classList.add('selected');
+
+    // Desplazar la vista hasta el formulario de queja
+    document.getElementById("form-queja").scrollIntoView({
+        behavior: 'smooth', 
+        block: 'start'
+    });
+}
+
+    </script>
+
+    <script src="js/ambiente.js"></script>
+</body>
+</html>
+
+
+
