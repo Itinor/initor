@@ -39,7 +39,7 @@
             guardar('localStorage', 'initor_eventos_local', JSON.stringify(todos.concat(lote).slice(-3000)));
             return;
         }
-        fetch(CFG.url.replace(/\/$/, '') + '/rest/v1/eventos', {
+        fetch(CFG.url.replace(/\/$/, '') + '/rest/v1/initor_eventos', {
             method: 'POST',
             keepalive: !!alSalir,   // permite terminar el envío aunque la persona cierre la pestaña
             headers: { apikey: CFG.clave, Authorization: 'Bearer ' + CFG.clave, 'Content-Type': 'application/json', Prefer: 'return=minimal' },

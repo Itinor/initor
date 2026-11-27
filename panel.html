@@ -194,7 +194,7 @@
             const s = sesionGuardada(); if (!s) { mostrarEntrar(); return null; }
             const filas = [], paso = 1000;
             for (let i = 0; ; i += paso) {   // Supabase entrega de 1000 en 1000
-                const r = await fetch(`${URL_BASE}/rest/v1/eventos?select=tipo,pagina,detalle,visitante,sesion,dispositivo,creado&creado=gte.${desde.toISOString()}&order=creado.asc`, {
+                const r = await fetch(`${URL_BASE}/rest/v1/initor_eventos?select=tipo,pagina,detalle,visitante,sesion,dispositivo,creado&creado=gte.${desde.toISOString()}&order=creado.asc`, {
                     headers: { apikey: CFG.clave, Authorization: 'Bearer ' + s.token, Range: `${i}-${i + paso - 1}` }
                 });
                 if (r.status === 401) { quitar('sessionStorage', 'initor_panel'); mostrarEntrar(); return null; }

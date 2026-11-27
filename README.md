@@ -36,11 +36,11 @@ Sin configurar nada, el panel funciona en **modo de prueba**: solo ve las visita
 
 Para contar visitas reales:
 
-1. Crea un proyecto en [supabase.com](https://supabase.com).
+1. Usa el proyecto de Supabase de miescuela (o uno nuevo). Initor solo agrega la tabla `initor_eventos`; no toca las demás.
 2. En **SQL Editor**, pega `supabase.sql`, cambia `TU_CORREO@ejemplo.com` por tu correo y dale **Run**.
 3. En **Authentication → Users → Add user**, crea tu cuenta con ese mismo correo.
 4. En la configuración de Authentication, desactiva **Allow new users to sign up**.
-5. En `js/config.js`, pon la **Project URL** y la clave **publishable/anon** (Project Settings → API). Nunca la clave secreta.
+5. En `js/config.js`, pon la **Project URL** y la clave **publishable/anon** (Project Settings → API); son las mismas que usa miescuela. Nunca la clave secreta.
 
 El panel (`panel.html`) pide ese correo y contraseña. Solo esa cuenta puede leer las estadísticas; los visitantes únicamente pueden agregar visitas.
 
