@@ -1,0 +1,6 @@
+# Imágenes del carrusel (se agregan en cada computadora)
+imagen/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
