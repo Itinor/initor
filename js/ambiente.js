@@ -129,5 +129,34 @@
     }
 
     reproducir().catch(() => {}); // intenta empezar sola en cuanto abre la página
+
+    // ---------- 5. Copiar el correo: clic, doble clic o mantener presionado (celular) ----------
+    function avisoCopiado(texto) {
+        document.querySelectorAll('.aviso-copiado').forEach(x => x.remove());   // un solo aviso aunque den doble clic
+        const a = document.createElement('div');
+        a.className = 'aviso-copiado'; a.setAttribute('role', 'status');
+        a.innerHTML = "<i class='bx bx-check-circle'></i>";
+        a.appendChild(document.createTextNode(texto));
+        document.body.appendChild(a);
+        requestAnimationFrame(() => a.classList.add('visible'));
+        setTimeout(() => { a.classList.remove('visible'); setTimeout(() => a.remove(), 300); }, 2200);
+    }
+    async function copiar(texto) {
+        try { await navigator.clipboard.writeText(texto); return true; } catch (e) {}
+        // Respaldo para cuando el navegador no deja usar el portapapeles moderno (por ejemplo, abriendo el archivo directo)
+        const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', '');
+        t.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(t); t.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        t.remove(); return ok;
+    }
+    document.querySelectorAll('[data-copiar]').forEach(el => {
+        const hacer = async e => {
+            e.preventDefault();
+            const ok = await copiar(el.dataset.copiar);
+            avisoCopiado(ok ? 'Correo copiado: ' + el.dataset.copiar : 'Copia este correo: ' + el.dataset.copiar);
+        };
+        el.addEventListener('click', hacer);
+        el.addEventListener('contextmenu', hacer);   // mantener presionado en el celular (y clic derecho)
+    });
     pintarBoton();
 })();

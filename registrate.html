@@ -245,7 +245,6 @@ footer {
         <a href="index.html#que-hacemos">¿Qué hace Initor?</a>
         <a href="quejas.html">Quejas</a>
         <span class="iconos-nav">
-            <button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button>
             <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
         </span>
     </div>
@@ -255,24 +254,49 @@ footer {
         <h2>Bienvenido a Initor</h2>
         <h3>Accede a tu cuenta</h3>
 
-        <form action="#">
+        <form id="formEntrar" action="#">
             <div class="input-box">
-                <input type="text" name="Usuario" placeholder="Usuario" required>
+                <input type="email" id="usuario" name="Usuario" placeholder="Correo" autocomplete="username" required>
                 <i class='bx bxs-user'></i>
             </div>
 
             <div class="input-box">
-                <input type="password" name="Contraseña" placeholder="Contraseña" required>
+                <input type="password" id="contrasena" name="Contraseña" placeholder="Contraseña" autocomplete="current-password" required>
                 <i class='bx bxs-lock-alt'></i>
             </div>
 
             <button class="login-button" type="submit">Iniciar sesión</button>
         </form>
 
-        <p class="footer-text">¿Olvidaste tu contraseña? <a href="#">Recupérala aquí</a></p>
-        <p class="footer-text">¿No tienes cuenta? <a href="#">Regístrate</a></p>
+        <p class="footer-text" id="mensajeEntrar" role="alert"></p>
+        <p class="footer-text" style="opacity:.7;font-size:13px">Acceso solo para administración: te lleva al panel de estadísticas.</p>
     </div>
+    <footer class="pie-mini pie-fijo"><span class="pie-musica"><button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button><span>Música ambiental</span></span></footer>
+
     <script src="js/ambiente.js"></script>
+    <script>
+    // Inicio de sesión real: entra con tu cuenta de Supabase y te lleva al panel
+    document.getElementById('formEntrar').addEventListener('submit', async e => {
+        e.preventDefault();
+        const msg = document.getElementById('mensajeEntrar'), boton = e.target.querySelector('button');
+        const CFG = (window.INITOR_CONFIG && window.INITOR_CONFIG.supabase) || {};
+        if (!CFG.url || !CFG.clave) { msg.textContent = 'Supabase no está conectado (js/config.js).'; return; }
+        boton.disabled = true; boton.textContent = 'Entrando…'; msg.textContent = '';
+        try {
+            const r = await fetch(CFG.url.replace(/\/$/, '') + '/auth/v1/token?grant_type=password', {
+                method: 'POST', headers: { apikey: CFG.clave, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: document.getElementById('usuario').value.trim().toLowerCase(), password: document.getElementById('contrasena').value })
+            });
+            const d = await r.json();
+            if (!r.ok) throw new Error(/invalid/i.test(d.error_description || d.msg || '') ? 'Correo o contraseña incorrectos.' : (d.error_description || d.msg || 'No se pudo entrar.'));
+            try { sessionStorage.setItem('initor_panel', JSON.stringify({ token: d.access_token, vence: Date.now() + (d.expires_in - 60) * 1000 })); } catch (_) {}
+            location.href = 'panel.html';
+        } catch (err) {
+            msg.textContent = err.message === 'Failed to fetch' ? 'No hay conexión con Supabase.' : err.message;
+            boton.disabled = false; boton.textContent = 'Iniciar sesión';
+        }
+    });
+    </script>
     <script src="js/config.js"></script>
     <script src="js/estadisticas.js"></script>
 </body>
