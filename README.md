@@ -19,7 +19,7 @@ HTML, CSS y JavaScript sin frameworks.
 | `supabase.sql` | Tabla y permisos de las estadísticas |
 | `video/`, `musica/` | Recorridos de los proyectos y música ambiental |
 
-Las imágenes del carrusel van en una carpeta `imagen/` (`imagen1.jpeg`, `imagen2.jpeg`, `imagen3.jpg`, `imagen4.jpg`), que no se sube al repositorio.
+Las imágenes del carrusel están en `img/carrusel/` (miescuela en celular y computadora, Mis accesos y el modo oscuro).
 
 ## Probarla en tu computadora
 
