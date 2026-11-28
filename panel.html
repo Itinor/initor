@@ -304,8 +304,8 @@
 
         // ---------- Datos de ejemplo (solo modo de prueba) ----------
         $('ejemplo').onclick = () => {
-            const ev = [], secciones = ['Portada', '¿Qué somos?', '¿Qué hace Initor?', 'Proyectos', 'Contacto'];
-            const clics = ['Menú: Proyectos', 'Detalle: Plataformas educativas', 'Botón: Ver lo que hacemos', 'Menú: ¿Qué hace Initor?', 'Correo de contacto', 'Detalle: Mensajería cifrada', 'Botón de música'];
+            const ev = [], secciones = ['Portada', '¿Qué es?', 'Para quién', 'Funciones', '¿Por qué?', 'Video', 'Demostración', 'Contacto'];
+            const clics = ['Botón: Ver el video', 'Botón: Quiero una demostración', 'Detalle: Dirección y control escolar', 'Detalle: Familias', 'Menú: Funciones', 'Correo: Quiero una demostración', 'Detalle: Pagos y colegiaturas', 'Botón de música'];
             const azar = n => Math.floor(Math.random() * n);
             for (let d = 29; d >= 0; d--) {
                 const n = 3 + azar(9) + (d < 7 ? 4 : 0);
@@ -318,7 +318,7 @@
                     secciones.slice(0, hasta).forEach(n2 => { ev.push({ ...base, tipo: 'seccion', detalle: { nombre: n2 } }); secs[n2] = 5 + azar(50); });
                     ev.push({ ...base, tipo: 'tiempo', detalle: { segundos: Object.values(secs).reduce((a, b) => a + b, 0), secciones: secs } });
                     if (hasta >= 4 && Math.random() < .5) {
-                        const vid = Math.random() < .7 ? 'Recorrido miescuela.com' : 'Recorrido Mis accesos';
+                        const vid = 'Video de miescuela.com';
                         ev.push({ ...base, tipo: 'video', detalle: { nombre: vid, evento: 'reproducción' } });
                         [25, 50, 75, 100].forEach((p, k) => { if (Math.random() < .75 - k * .15) ev.push({ ...base, tipo: 'video', detalle: { nombre: vid, evento: p + '%' } }); });
                     }

@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Initor | Software y sistemas educativos</title>
+    <title>miescuela.com | Control escolar en un mismo sistema · Initor</title>
+    <meta name="description" content="Administra alumnos, profesores, grupos, calificaciones, asistencia, tareas, pagos y comunicación escolar desde un mismo sistema. Para la dirección, los docentes, los estudiantes y las familias.">
     <link rel="icon" href="img/icono.png" type="image/png">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link rel="stylesheet" href="css/comun.css">
@@ -491,6 +492,156 @@
         .correo .copiar-ico { font-size: 16px; opacity: 0.6; }
         .pista-copiar { display: block; margin-top: 8px; color: #999; font-size: 12px; }
 
+
+        /* ---------- miescuela.com: proyecto estrella ---------- */
+        .sobretitulo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            background: #f3e8ff;
+            color: #6b21a8;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .text-section .para-quien {
+            font-size: 16px;
+            color: #555;
+            margin-top: -14px;
+        }
+
+        .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .boton.secundario {
+            background: transparent;
+            color: #6b21a8;
+            border: 2px solid #a240ff;
+            padding: 12px 26px;
+        }
+
+        .boton.secundario:hover { background: #f3e8ff; }
+
+        .datos-rapidos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            max-width: 980px;
+            margin: 36px auto 0;
+        }
+
+        .dato {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f7f4fb;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-weight: bold;
+            color: #3b0764;
+        }
+
+        .dato i { font-size: 24px; color: #a240ff; }
+
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+        }
+
+        .rol ul {
+            list-style: none;
+            margin-top: 12px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #444;
+        }
+
+        .rol ul li::before { content: "✓  "; color: #a240ff; font-weight: bold; }
+
+        .antes-despues {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 40px auto 0;
+            text-align: left;
+        }
+
+        .columna {
+            border-radius: 16px;
+            padding: 26px 28px;
+        }
+
+        .columna h3 { font-size: 20px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .columna ul { list-style: none; font-size: 16px; line-height: 2; }
+        .columna.antes { background: #f1f1f1; color: #555; }
+        .columna.antes li::before { content: "✗  "; color: #b91c1c; font-weight: bold; }
+        .columna.con { background: linear-gradient(135deg, #5b21b6, #a240ff); color: white; box-shadow: 0 14px 30px rgba(91, 33, 182, 0.3); }
+        .columna.con li::before { content: "✓  "; font-weight: bold; }
+
+        .razones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: 50px auto 0;
+            text-align: left;
+        }
+
+        .razon { display: flex; gap: 16px; align-items: flex-start; }
+
+        .razon i {
+            flex: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 26px;
+            color: #a240ff;
+            background: #f3e8ff;
+        }
+
+        .razon h3 { font-size: 18px; margin-bottom: 6px; }
+        .razon p { font-size: 15px; line-height: 1.55; color: #555; }
+
+        .video-grande {
+            max-width: 1000px;
+            margin: 36px auto 0;
+        }
+
+        .llamado {
+            background: linear-gradient(135deg, #3b0764, #6b21a8 55%, #a240ff);
+            color: white;
+        }
+
+        .llamado h2 { color: white; }
+        .llamado > p { color: #ede4ff; }
+
+        .llamado .correo {
+            margin-top: 28px;
+            font-size: 18px;
+            padding: 14px 24px;
+            background: white;
+            color: #3b0764;
+            border-color: white;
+        }
+
+        .llamado .correo:hover { background: #f3e8ff; }
+        .llamado .pista-copiar { color: #d8c4ff; }
+
+        @media (max-width: 800px) {
+            .antes-despues { grid-template-columns: 1fr; }
+            .botones .boton { text-align: center; }
+        }
+
         /* ---------- Celular ---------- */
         @media (max-width: 800px) {
             .navbar { flex-direction: column; gap: 6px; }
@@ -513,9 +664,10 @@
         <a href="#inicio" class="marca">I<span>nitor</span></a>
         <div class="enlaces">
             <a href="#inicio" data-evento="Menú: Inicio">Inicio</a>
-            <a href="#quienes-somos" data-evento="Menú: ¿Qué somos?">¿Qué somos?</a>
-            <a href="#que-hacemos" data-evento="Menú: ¿Qué hace Initor?">¿Qué hace Initor?</a>
-            <a href="#proyectos" data-evento="Menú: Proyectos">Proyectos</a>
+            <a href="#para-quien" data-evento="Menú: Para quién">Para quién</a>
+            <a href="#funciones" data-evento="Menú: Funciones">Funciones</a>
+            <a href="#por-que" data-evento="Menú: ¿Por qué?">¿Por qué?</a>
+            <a href="#video" data-evento="Menú: Video">Video</a>
             <a href="quejas.html" data-evento="Menú: Quejas">Quejas</a>
             <span class="iconos-nav">
             <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
@@ -527,107 +679,180 @@
     <!-- Portada -->
     <header id="inicio" class="container" data-portada data-seccion="Portada">
         <div class="text-section">
-            <h1>Bienvenidos a <span>Initor</span></h1>
-            <p>Desarrollamos software, bases de datos y plataformas seguras pensadas para escuelas y estudiantes. Soluciones simples para mejorar el sistema educativo.</p>
-            <a href="#que-hacemos" class="boton" data-evento="Botón: Ver lo que hacemos">Ver lo que hacemos</a>
+            <span class="sobretitulo"><i class='bx bxs-school'></i> miescuela.com</span>
+            <h1>Toda tu escuela en <span>un mismo sistema</span></h1>
+            <p>Administra alumnos, profesores, grupos, calificaciones, asistencia, tareas, pagos y comunicación escolar desde un mismo lugar.</p>
+            <p class="para-quien">Una plataforma para la dirección, los docentes, los estudiantes y las familias.</p>
+            <div class="botones">
+                <a href="#video" class="boton" data-evento="Botón: Ver el video">Ver el video</a>
+                <a href="#contacto" class="boton secundario" data-evento="Botón: Quiero una demostración">Quiero una demostración</a>
+            </div>
         </div>
         <div class="carousel">
-            <img src="img/carrusel/celulares.webp" alt="miescuela.com en el celular: vistas de alumno, mamá y profesora" class="active">
+            <img src="img/carrusel/direccion.webp" alt="miescuela.com: resumen de la escuela para la dirección" class="active">
+            <img src="img/carrusel/profesores.webp" alt="miescuela.com: pase de lista de una profesora">
+            <img src="img/carrusel/familias.webp" alt="miescuela.com: una mamá con sus dos hijos en una sola cuenta">
+            <img src="img/carrusel/celulares.webp" alt="miescuela.com en el celular: vistas de alumno, mamá y profesora">
             <img src="img/carrusel/computadora.webp" alt="miescuela.com en una computadora: inicio del alumno">
-            <img src="img/carrusel/mis-accesos.webp" alt="Extensión Mis accesos con marcadores de miescuela, Initor y una tienda">
-            <img src="img/carrusel/modo-oscuro.webp" alt="Modo oscuro de Mis accesos: una tienda antes y después">
         </div>
     </header>
 
-    <!-- ¿Qué somos? -->
-    <section id="quienes-somos" class="section blanco" data-seccion="¿Qué somos?">
-        <h2 data-revela>¿Qué somos?</h2>
-        <p>Initor es un proyecto independiente de desarrollo de software enfocado en la vida escolar. Creamos herramientas para alumnos, maestros, padres de familia y escuelas, con la seguridad y la privacidad como prioridad.</p>
+    <!-- ¿Qué es? -->
+    <section id="que-es" class="section blanco" data-seccion="¿Qué es?">
+        <h2 data-revela>Deja de juntar la escuela en Excel, WhatsApp y papel</h2>
+        <p>miescuela.com reúne en un solo sistema todo lo que hoy está repartido. Cada persona entra con su matrícula y ve solo lo que le corresponde: la dirección, toda la escuela; el profesor, sus grupos; la familia, a sus hijos; el alumno, lo suyo.</p>
+        <div class="datos-rapidos" data-revela>
+            <span class="dato"><i class='bx bxs-graduation'></i> De kínder a universidad</span>
+            <span class="dato"><i class='bx bx-devices'></i> Celular y computadora</span>
+            <span class="dato"><i class='bx bx-download'></i> Sin instalar nada</span>
+            <span class="dato"><i class='bx bx-lock-alt'></i> Cada quien ve lo suyo</span>
+        </div>
     </section>
 
-    <!-- ¿Qué hace Initor? -->
-    <section id="que-hacemos" class="section" data-seccion="¿Qué hace Initor?">
-        <h2>¿Qué hace Initor?</h2>
-        <p>Estas son las áreas en las que trabajamos. Dale doble clic a cualquiera para ver más.</p>
+    <!-- Para quién -->
+    <section id="para-quien" class="section" data-seccion="Para quién">
+        <h2>Una plataforma, cuatro miradas</h2>
+        <p>La misma escuela, vista por cada quien a su medida. Dale doble clic a cualquiera para ver más.</p>
+        <div class="roles">
+            <div class="servicio rol" data-revela data-detalle="direccion" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-buildings'></i>
+                <h3>Dirección</h3>
+                <ul><li>Toda la escuela de un vistazo</li><li>Alumnos, grupos y profesores</li><li>Pagos y boletas</li><li>Permisos de su personal</li></ul>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio rol" data-revela data-detalle="docentes" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-chalkboard'></i>
+                <h3>Docentes</h3>
+                <ul><li>Su horario y sus grupos</li><li>Pase de lista</li><li>Tareas y calificaciones</li><li>Mensajes con su grupo</li></ul>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio rol" data-revela data-detalle="estudiantes" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-user'></i>
+                <h3>Estudiantes</h3>
+                <ul><li>Calificaciones y faltas</li><li>Tareas y entregas</li><li>Horario y exámenes</li><li>Mensajes con sus maestros</li></ul>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio rol" data-revela data-detalle="familias" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-group'></i>
+                <h3>Familias</h3>
+                <ul><li>Todos sus hijos en una cuenta</li><li>Asistencia al momento</li><li>Calificaciones y tareas</li><li>Colegiaturas</li></ul>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+        </div>
+    </section>
 
+    <!-- Funciones -->
+    <section id="funciones" class="section blanco" data-seccion="Funciones">
+        <h2>Todo lo que hace</h2>
+        <p>Lo que una escuela necesita en el día a día, conectado entre sí: lo que captura el profesor lo ven al momento la dirección y las familias.</p>
         <div class="servicios">
-            <div class="servicio" data-revela data-detalle="software" tabindex="0" role="button" aria-haspopup="dialog">
-                <i class='bx bx-code-alt'></i>
-                <h3>Páginas y software</h3>
-                <p>Desarrollo de páginas web y aplicaciones a la medida, que funcionan en computadora y celular.</p>
+            <div class="servicio" data-revela data-detalle="alumnos" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-id-card'></i>
+                <h3>Alumnos</h3>
+                <p>Expediente de cada alumno: datos, grupo, horario, tutor y asistencia en una sola ficha.</p>
                 <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
             </div>
-            <div class="servicio" data-revela data-detalle="datos" tabindex="0" role="button" aria-haspopup="dialog">
-                <i class='bx bx-data'></i>
-                <h3>Bases de datos</h3>
-                <p>Diseño y creación de bases de datos con permisos por rol: cada usuario ve solo lo que le corresponde.</p>
+            <div class="servicio" data-revela data-detalle="profesores" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-chalkboard'></i>
+                <h3>Profesores y grupos</h3>
+                <p>Grupos por nivel, materias, horarios y salones. Cada profesor ve solo sus grupos.</p>
                 <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
             </div>
-            <div class="servicio" data-revela data-detalle="mensajeria" tabindex="0" role="button" aria-haspopup="dialog">
-                <i class='bx bx-lock-alt'></i>
-                <h3>Mensajería cifrada</h3>
-                <p>Sistemas de mensajes con cifrado de extremo a extremo para que las conversaciones sean privadas.</p>
+            <div class="servicio" data-revela data-detalle="calificaciones" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-spreadsheet'></i>
+                <h3>Calificaciones y boletas</h3>
+                <p>Los profesores califican y las boletas de todo el grupo salen con el formato de tu escuela.</p>
                 <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
             </div>
-            <div class="servicio" data-revela data-detalle="educativas" tabindex="0" role="button" aria-haspopup="dialog">
-                <i class='bx bxs-school'></i>
-                <h3>Plataformas educativas</h3>
-                <p>Portales específicos para escuelas: calificaciones, tareas, horarios, asistencia y avisos.</p>
+            <div class="servicio" data-revela data-detalle="asistencia" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-calendar-check'></i>
+                <h3>Asistencia</h3>
+                <p>Pase de lista con presente, retardo o falta. Los papás lo ven al momento.</p>
                 <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
             </div>
-            <div class="servicio" data-revela data-detalle="cerrados" tabindex="0" role="button" aria-haspopup="dialog">
-                <i class='bx bx-shield-quarter'></i>
-                <h3>Sistemas cerrados</h3>
-                <p>Plataformas de acceso restringido, solo para los miembros de una institución o comunidad.</p>
+            <div class="servicio" data-revela data-detalle="tareas" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-task'></i>
+                <h3>Tareas</h3>
+                <p>Se dejan, se entregan y se califican en línea, con quién entregó y qué falta revisar.</p>
                 <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
             </div>
-            <div class="servicio" data-revela data-detalle="soluciones" tabindex="0" role="button" aria-haspopup="dialog">
-                <i class='bx bx-bulb'></i>
-                <h3>Soluciones simples</h3>
-                <p>Herramientas fáciles de usar que resuelven problemas reales del día a día en la educación.</p>
+            <div class="servicio" data-revela data-detalle="pagos" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-credit-card'></i>
+                <h3>Pagos y colegiaturas</h3>
+                <p>Lo que debe cada familia, por hijo, con referencias y recordatorios.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="comunicacion" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-message-rounded-dots'></i>
+                <h3>Comunicación escolar</h3>
+                <p>Avisos de la escuela, mensajes al grupo o a un papá, con fotos, audios y archivos.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="calendario" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-calendar'></i>
+                <h3>Calendario escolar</h3>
+                <p>Exámenes, días sin clases y eventos, visibles para cada quien según su grupo.</p>
+                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+            </div>
+            <div class="servicio" data-revela data-detalle="excel" tabindex="0" role="button" aria-haspopup="dialog">
+                <i class='bx bx-upload'></i>
+                <h3>Empieza con tu Excel</h3>
+                <p>Sube tus listas de alumnos, profesores y familias; el sistema arma los grupos y las cuentas.</p>
                 <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
             </div>
         </div>
     </section>
 
-    <!-- Nuestros proyectos -->
-    <section id="proyectos" class="section blanco" data-seccion="Proyectos">
-        <h2>Nuestros proyectos</h2>
-        <p>Algunos ejemplos reales de lo que hacemos.</p>
-
-        <div class="proyecto" data-revela>
-            <div class="video-marco">
-                <video src="video/miescuela_recorrido.mp4" data-video="Recorrido miescuela.com" poster="video/miescuela_portada.jpg" controls muted playsinline preload="metadata"></video>
+    <!-- ¿Por qué? -->
+    <section id="por-que" class="section" data-seccion="¿Por qué?">
+        <h2>¿Por qué miescuela.com?</h2>
+        <div class="antes-despues" data-revela>
+            <div class="columna antes">
+                <h3><i class='bx bx-time-five'></i> Hoy</h3>
+                <ul>
+                    <li>Listas en varios archivos de Excel</li>
+                    <li>Avisos perdidos en grupos de WhatsApp</li>
+                    <li>Boletas capturadas a mano</li>
+                    <li>Pagos anotados en libreta</li>
+                    <li>Papás que se enteran tarde</li>
+                </ul>
             </div>
-            <div>
-                <h3>miescuela.com</h3>
-                <p>Plataforma educativa con una sola entrada para todos: cada quien ve lo suyo según su rol y su nivel, desde kínder hasta universidad.</p>
-                <p>Incluye mensajería, calificaciones, tareas, horarios, asistencia, pagos y herramientas para alumnos, profesores, padres de familia y la escuela.</p>
-                <div class="etiquetas">
-                    <span class="etiqueta">Plataforma educativa</span>
-                    <span class="etiqueta">Base de datos</span>
-                    <span class="etiqueta">Mensajería</span>
-                    <span class="etiqueta">Acceso por rol</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="proyecto invertido" data-revela>
-            <div class="video-marco">
-                <video src="video/mis_accesos_recorrido.mp4" data-video="Recorrido Mis accesos" poster="video/mis_accesos_portada.jpg" controls muted playsinline preload="metadata"></video>
-            </div>
-            <div>
-                <h3>Mis accesos</h3>
-                <p>Extensión para Chrome, Edge y Brave que convierte tus marcadores en tarjetas con imagen, ordenadas por carpetas y fáciles de encontrar.</p>
-                <p>Cada página se clasifica sola (libro, receta, video, producto…), se busca por nombre, autor o etiqueta y se ajusta con clic derecho. Tiene tema claro u oscuro, papelera de 30 días, un tutorial al abrirla y modo oscuro para todas las páginas que visitas.</p>
-                <div class="etiquetas">
-                    <span class="etiqueta">Extensión de navegador</span>
-                    <span class="etiqueta">Organización</span>
-                    <span class="etiqueta">Búsqueda y filtros</span>
-                    <span class="etiqueta">Modo oscuro</span>
-                </div>
+            <div class="columna con">
+                <h3><i class='bx bxs-school'></i> Con miescuela.com</h3>
+                <ul>
+                    <li>Un solo sistema para toda la escuela</li>
+                    <li>Avisos y mensajes en un mismo lugar</li>
+                    <li>Boletas del grupo en segundos</li>
+                    <li>Adeudos claros por familia y por hijo</li>
+                    <li>Papás informados al momento</li>
+                </ul>
             </div>
         </div>
+        <div class="razones">
+            <div class="razon" data-revela><i class='bx bx-time'></i><div><h3>Ahorra horas de trabajo</h3><p>Lo que se captura una vez sirve para todo: listas, boletas, avisos y reportes.</p></div></div>
+            <div class="razon" data-revela><i class='bx bx-shield-quarter'></i><div><h3>Los datos, protegidos</h3><p>Cada quien entra con su cuenta y solo ve lo suyo. La dirección decide quién puede ver qué.</p></div></div>
+            <div class="razon" data-revela><i class='bx bx-heart'></i><div><h3>Familias más cercanas</h3><p>Asistencia, tareas, calificaciones y pagos de todos sus hijos, desde el celular.</p></div></div>
+            <div class="razon" data-revela><i class='bx bx-rocket'></i><div><h3>Empieza rápido</h3><p>Sube tus listas de Excel y en minutos la escuela está lista, con una hoja de acceso por familia.</p></div></div>
+            <div class="razon" data-revela><i class='bx bx-mobile-alt'></i><div><h3>Fácil para todos</h3><p>Funciona en cualquier celular o computadora, sin instalar nada y sin capacitación larga.</p></div></div>
+            <div class="razon" data-revela><i class='bx bx-layer'></i><div><h3>Crece con tu escuela</h3><p>Kínder, primaria, secundaria, bachillerato y universidad, cada nivel con lo que le toca.</p></div></div>
+        </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video" class="section blanco" data-seccion="Video">
+        <h2>Míralo funcionando</h2>
+        <p>Un recorrido por miescuela.com: la dirección, una profesora, una mamá con dos hijos y los alumnos.</p>
+        <div class="video-marco video-grande" data-revela>
+            <video src="video/miescuela_promo.mp4" data-video="Video de miescuela.com" poster="video/miescuela_portada.jpg" controls muted playsinline preload="metadata"></video>
+        </div>
+    </section>
+
+    <!-- Llamado -->
+    <section id="contacto" class="section llamado" data-seccion="Demostración">
+        <h2 data-revela>¿Lo quieres en tu escuela?</h2>
+        <p>Escríbenos y te mostramos miescuela.com funcionando con datos de prueba, a la medida de tus niveles y tus grupos.</p>
+        <a class="correo" href="mailto:C.JH-ez@proton.me?subject=Demostraci%C3%B3n%20de%20miescuela.com" data-copiar="C.JH-ez@proton.me" data-evento="Correo: Quiero una demostración" title="Clic para copiar el correo"><i class='bx bx-envelope'></i><span>C.JH-ez@proton.me</span><i class='bx bx-copy copiar-ico'></i></a>
+        <small class="pista-copiar">Clic (o mantén presionado en el celular) para copiarlo</small>
     </section>
 
     <!-- Ventana que se abre con doble clic en una tarjeta -->
@@ -644,7 +869,7 @@
         <div class="pie-contenido">
             <div>
                 <div class="pie-marca">I<span>nitor</span></div>
-                <p>Software, bases de datos y plataformas seguras para la vida escolar.</p>
+                <p>Creadores de miescuela.com: control escolar para la dirección, los docentes, los estudiantes y las familias.</p>
             </div>
             <div class="contacto">
                 <h3>Contáctanos</h3>
@@ -683,47 +908,70 @@
 
         // ---------- Detalle de cada servicio (doble clic) ----------
         const DETALLES = {
-            software: {
-                icono: 'bx-code-alt',
-                titulo: 'Páginas y software',
-                texto: 'Creamos páginas web y aplicaciones a la medida, ligeras y rápidas, que funcionan igual en computadora que en celular y se pueden instalar como app.',
-                lista: ['Páginas informativas y sistemas completos', 'Diseño adaptado a celular', 'Apps instalables (PWA)', 'Código propio, sin depender de plantillas']
+            direccion: {
+                icono: 'bx-buildings', titulo: 'Dirección y control escolar', video: true,
+                texto: 'La dirección ve toda la escuela de un vistazo y administra todo desde un mismo lugar.',
+                lista: ['Resumen: alumnos, profesores, asistencia y grupos sin pase de lista', 'Alta de alumnos, grupos y profesores, o todo desde Excel', 'Hoja de acceso por familia con código QR', 'Boletas de todo el grupo con el formato de la escuela', 'Pagos, avisos generales y calendario', 'Permisos del personal: quién puede ver qué']
             },
-            datos: {
-                icono: 'bx-data',
-                titulo: 'Bases de datos',
-                texto: 'Diseñamos la base de datos desde cero, con reglas para que cada usuario solo pueda ver y modificar lo que le corresponde.',
-                lista: ['Tablas y relaciones pensadas para tu caso', 'Permisos por rol (alumno, maestro, administración…)', 'Archivos privados', 'Historial de cambios que no se borra']
+            docentes: {
+                icono: 'bx-chalkboard', titulo: 'Docentes',
+                texto: 'Cada profesor entra a su semana: sus grupos, su horario, su salón y lo que tiene pendiente.',
+                lista: ['Pase de lista: presente, retardo o falta', 'Tareas: quién entregó y qué falta calificar', 'Calificaciones del grupo con el desglose de cada alumno', 'Si se equivoca, la corrige y el promedio se recalcula solo', 'Mensajes a todo el grupo o a un papá, con fotos, audios y archivos']
             },
-            mensajeria: {
-                icono: 'bx-lock-alt',
-                titulo: 'Mensajería cifrada',
-                texto: 'Los mensajes se cifran en el dispositivo de quien los manda y solo se descifran en el de quien los recibe. El servidor guarda únicamente texto revuelto.',
-                lista: ['Cifrado de extremo a extremo', 'Chats individuales y de grupo', 'Archivos cifrados', 'Código de seguridad para verificar contactos']
+            estudiantes: {
+                icono: 'bx-user', titulo: 'Estudiantes',
+                texto: 'Cada alumno ve lo suyo, de acuerdo con su nivel: de kínder a universidad.',
+                lista: ['Calificaciones y faltas', 'Tareas: lo que falta y lo que ya entregó', 'Horario de clases', 'Recordatorio de los exámenes que pone su maestro', 'En bachillerato y universidad, mensajes directos con sus profesores']
             },
-            educativas: {
-                icono: 'bxs-school',
-                titulo: 'Plataformas educativas',
-                texto: 'Un portal escolar con una sola entrada para todos. Cada integrante de la escuela ve sus propias herramientas, ajustadas a su nivel, de kínder a universidad.',
-                video: true,
-                integrantes: [
-                    { icono: 'bx-user', nombre: 'Alumnos', cosas: ['Calificaciones y horario', 'Tareas y entregas', 'Calendario escolar', 'Mensajes con su profesor'] },
-                    { icono: 'bx-chalkboard', nombre: 'Profesores', cosas: ['Pase de lista', 'Calificar a su manera', 'Revisar entregas', 'Avisos a su grupo'] },
-                    { icono: 'bx-group', nombre: 'Padres de familia', cosas: ['Asistencia de la semana', 'Calificaciones y tareas', 'Mensajes con maestros', 'Colegiaturas'] },
-                    { icono: 'bx-buildings', nombre: 'Escuela', cosas: ['Alumnos y grupos', 'Importar desde Excel', 'Pagos y recordatorios', 'Avisos generales'] }
-                ]
+            familias: {
+                icono: 'bx-group', titulo: 'Familias',
+                texto: 'Una sola cuenta para todos los hijos, aunque estén en niveles distintos.',
+                lista: ['El día de cada hijo: si entró, si llegó tarde, sus tareas', 'Calificaciones y lo que dicen sus maestros', 'Avisos de la escuela con «Enterado»', 'Mensajes con los profesores', 'Colegiaturas de toda la familia en un solo lugar']
             },
-            cerrados: {
-                icono: 'bx-shield-quarter',
-                titulo: 'Sistemas cerrados',
-                texto: 'Plataformas privadas: solo entran los miembros verificados de una institución o comunidad, y cada quien con los permisos que le tocan.',
-                lista: ['Registro con verificación', 'Roles y permisos', 'Moderación y reportes', 'Datos que no salen de la comunidad']
+            alumnos: {
+                icono: 'bx-id-card', titulo: 'Alumnos',
+                texto: 'La ficha de cada alumno reúne todo lo que la escuela necesita saber de él.',
+                lista: ['Datos, CURP, nivel y grupo', 'Horario y asistencia', 'Mamá, papá o tutor con sus datos de contacto', 'Cambio de grupo, baja temporal o transferencia', 'Búsqueda por nombre o matrícula']
             },
-            soluciones: {
-                icono: 'bx-bulb',
-                titulo: 'Soluciones simples',
-                texto: 'No todo necesita un sistema gigante. Hacemos herramientas pequeñas y fáciles de usar que resuelven un problema concreto del día a día.',
-                lista: ['Calculadoras y graficadoras', 'Generadores de ejercicios', 'Inventarios y control de pedidos', 'Lo que tu escuela necesite']
+            profesores: {
+                icono: 'bx-chalkboard', titulo: 'Profesores y grupos',
+                texto: 'Grupos por nivel con sus materias, horarios y salones, y cada profesor con sus grupos asignados.',
+                lista: ['Grupos de kínder a universidad', 'Materias, horario y salón por grupo', 'Cada profesor ve solo sus grupos', 'Carga desde Excel sin repetir a nadie']
+            },
+            calificaciones: {
+                icono: 'bx-spreadsheet', titulo: 'Calificaciones y boletas',
+                texto: 'Los profesores califican en línea y las boletas salen solas, con el formato que ya usa tu escuela.',
+                lista: ['Calificaciones por periodo y promedio final', 'La escuela sube su plantilla de boleta', 'Boletas de todo el grupo en segundos', 'Alumnos y familias ven sus calificaciones al momento']
+            },
+            asistencia: {
+                icono: 'bx-calendar-check', titulo: 'Asistencia',
+                texto: 'El pase de lista se hace en segundos y queda registrado para todos.',
+                lista: ['Presente, retardo o falta', 'Los papás lo ven al momento', 'Porcentaje de asistencia por alumno', 'La dirección ve qué grupos no han pasado lista']
+            },
+            tareas: {
+                icono: 'bx-task', titulo: 'Tareas',
+                texto: 'Las tareas se dejan, se entregan y se califican en el mismo lugar.',
+                lista: ['Fecha de entrega y descripción', 'Quién entregó y qué falta calificar', 'Calificación y comentario para el alumno', 'Las familias ven lo pendiente']
+            },
+            pagos: {
+                icono: 'bx-credit-card', titulo: 'Pagos y colegiaturas',
+                texto: 'Cuentas claras para la escuela y para cada familia.',
+                lista: ['Colegiaturas e inscripción por hijo', 'Lo pagado, lo pendiente y lo vencido', 'Referencia para pagar', 'Recordatorios de pago']
+            },
+            comunicacion: {
+                icono: 'bx-message-rounded-dots', titulo: 'Comunicación escolar',
+                texto: 'Todo lo que la escuela tiene que decir, en un solo lugar y sin perderse entre chats.',
+                lista: ['Avisos de la escuela con confirmación «Enterado»', 'Mensajes al grupo completo o a un solo papá', 'Fotos, audios y archivos', 'Notificaciones en el celular']
+            },
+            calendario: {
+                icono: 'bx-calendar', titulo: 'Calendario escolar',
+                texto: 'Fechas importantes para cada quien según su nivel y su grupo.',
+                lista: ['Exámenes y entregas', 'Días sin clases y vacaciones', 'Juntas y eventos de la escuela']
+            },
+            excel: {
+                icono: 'bx-upload', titulo: 'Empieza con tu Excel',
+                texto: 'No hace falta capturar de nuevo: sube las listas que ya tienes.',
+                lista: ['Primero te muestra qué va a crear, sin repetir a nadie', 'Arma grupos, profesores y familias', 'Crea las cuentas y una hoja de acceso por familia', 'Cada familia entra con su matrícula y crea su contraseña']
             }
         };
 
@@ -739,7 +987,7 @@
 
             let html = '';
             if (d.video) {
-                html += '<div class="video-marco"><video src="video/miescuela_recorrido.mp4" data-video="Recorrido miescuela.com" poster="video/miescuela_portada.jpg" controls muted playsinline autoplay></video></div>';
+                html += '<div class="video-marco"><video src="video/miescuela_promo.mp4" data-video="Video de miescuela.com" poster="video/miescuela_portada.jpg" controls muted playsinline autoplay></video></div>';
             }
             html += '<p>' + d.texto + '</p>';
             if (d.integrantes) {
