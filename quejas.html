@@ -182,12 +182,16 @@
     <!-- Formulario de queja -->
     <div class="form-queja" id="form-queja">
         <h2>Escribe tu queja</h2>
-        <form action="#">
-            <input type="text" placeholder="Tu nombre" required>
-            <input type="email" placeholder="Tu correo electrónico" required>
+        <form id="formQueja" action="#">
+            <input type="text" id="queja-nombre" placeholder="Tu nombre" required>
+            <input type="email" id="queja-correo" placeholder="Tu correo electrónico" required>
             <textarea id="queja-texto" rows="4" placeholder="Escribe tu queja aquí..." required></textarea>
-            <button type="submit">Enviar Queja</button>
+            <button type="submit" data-evento="Enviar queja">Enviar Queja</button>
         </form>
+        <p id="queja-aviso" style="margin-top:12px;font-size:14px;line-height:1.5">
+            Al enviar se abrirá tu aplicación de correo con la queja lista. Si no se abre, escríbenos directo a
+            <a href="mailto:C.JH-ez@proton.me?subject=Queja%20desde%20initor">C.JH-ez@proton.me</a>.
+        </p>
     </div>
 
     <script>
@@ -210,6 +214,23 @@ function selectQueja(elemento, queja) {
         block: 'start'
     });
 }
+
+// Enviar la queja al correo de Initor (abre la app de correo de quien la escribe)
+const CORREO_QUEJAS = 'C.JH-ez@proton.me';
+document.getElementById('formQueja').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nombre = document.getElementById('queja-nombre').value.trim();
+    const correo = document.getElementById('queja-correo').value.trim();
+    const texto  = document.getElementById('queja-texto').value.trim();
+    const tipo   = document.querySelector('.queja-item.selected h3');
+    const asunto = 'Queja' + (tipo ? ': ' + tipo.textContent.trim() : '') + ' - ' + nombre;
+    const cuerpo = 'Nombre: ' + nombre + '\nCorreo: ' + correo + '\n\nQueja:\n' + texto;
+    window.location.href = 'mailto:' + CORREO_QUEJAS
+        + '?subject=' + encodeURIComponent(asunto)
+        + '&body=' + encodeURIComponent(cuerpo);
+    document.getElementById('queja-aviso').textContent =
+        'Listo: revisa tu aplicación de correo y presiona Enviar. Si no se abrió, escríbenos a ' + CORREO_QUEJAS + '.';
+});
 
     </script>
 
