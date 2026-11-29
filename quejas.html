@@ -183,15 +183,14 @@
     <div class="form-queja" id="form-queja">
         <h2>Escribe tu queja</h2>
         <form id="formQueja" action="#">
-            <input type="text" id="queja-nombre" placeholder="Tu nombre" required>
-            <input type="email" id="queja-correo" placeholder="Tu correo electrónico" required>
-            <textarea id="queja-texto" rows="4" placeholder="Escribe tu queja aquí..." required></textarea>
-            <button type="submit" data-evento="Enviar queja">Enviar Queja</button>
+            <input type="text" id="queja-nombre" placeholder="Tu nombre" maxlength="120" required>
+            <input type="email" id="queja-correo" placeholder="Tu correo electrónico" maxlength="200" required>
+            <textarea id="queja-texto" rows="4" placeholder="Escribe tu queja aquí..." maxlength="4000" required></textarea>
+            <!-- Campo trampa para robots: las personas no lo ven -->
+            <input type="text" id="queja-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <button type="submit" id="queja-boton" data-evento="Enviar queja">Enviar Queja</button>
         </form>
-        <p id="queja-aviso" style="margin-top:12px;font-size:14px;line-height:1.5">
-            Al enviar se abrirá tu aplicación de correo con la queja lista. Si no se abre, escríbenos directo a
-            <a href="mailto:C.JH-ez@proton.me?subject=Queja%20desde%20initor">C.JH-ez@proton.me</a>.
-        </p>
+        <p id="queja-aviso" role="status" style="margin-top:12px;font-size:14px;line-height:1.5"></p>
     </div>
 
     <script>
@@ -215,21 +214,40 @@ function selectQueja(elemento, queja) {
     });
 }
 
-// Enviar la queja al correo de Initor (abre la app de correo de quien la escribe)
-const CORREO_QUEJAS = 'C.JH-ez@proton.me';
-document.getElementById('formQueja').addEventListener('submit', function (e) {
+// Enviar la queja: se guarda en la base de Initor y aparece en el panel (panel.html)
+document.getElementById('formQueja').addEventListener('submit', async function (e) {
     e.preventDefault();
-    const nombre = document.getElementById('queja-nombre').value.trim();
-    const correo = document.getElementById('queja-correo').value.trim();
-    const texto  = document.getElementById('queja-texto').value.trim();
-    const tipo   = document.querySelector('.queja-item.selected h3');
-    const asunto = 'Queja' + (tipo ? ': ' + tipo.textContent.trim() : '') + ' - ' + nombre;
-    const cuerpo = 'Nombre: ' + nombre + '\nCorreo: ' + correo + '\n\nQueja:\n' + texto;
-    window.location.href = 'mailto:' + CORREO_QUEJAS
-        + '?subject=' + encodeURIComponent(asunto)
-        + '&body=' + encodeURIComponent(cuerpo);
-    document.getElementById('queja-aviso').textContent =
-        'Listo: revisa tu aplicación de correo y presiona Enviar. Si no se abrió, escríbenos a ' + CORREO_QUEJAS + '.';
+    const aviso = document.getElementById('queja-aviso');
+    const boton = document.getElementById('queja-boton');
+    const form = this;
+    // Si un robot llenó el campo trampa, se finge que se envió y no se guarda nada
+    if (document.getElementById('queja-web').value) { form.reset(); aviso.textContent = 'Gracias, recibimos tu queja.'; return; }
+    const tipo = document.querySelector('.queja-item.selected h3');
+    const queja = {
+        nombre:  document.getElementById('queja-nombre').value.trim(),
+        correo:  document.getElementById('queja-correo').value.trim(),
+        tipo:    tipo ? tipo.textContent.trim() : null,
+        mensaje: document.getElementById('queja-texto').value.trim()
+    };
+    const CFG = (window.INITOR_CONFIG && window.INITOR_CONFIG.supabase) || {};
+    boton.disabled = true; aviso.style.color = ''; aviso.textContent = 'Enviando…';
+    try {
+        if (!CFG.url || !CFG.clave) throw new Error('sin conexión');
+        const r = await fetch(CFG.url.replace(/\/$/, '') + '/rest/v1/initor_quejas', {
+            method: 'POST',
+            headers: { apikey: CFG.clave, Authorization: 'Bearer ' + CFG.clave, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify(queja)
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        form.reset();
+        document.querySelectorAll('.queja-item').forEach(i => i.classList.remove('selected'));
+        aviso.textContent = 'Gracias, ' + queja.nombre + '. Recibimos tu queja y te responderemos a ' + queja.correo + '.';
+    } catch (err) {
+        aviso.style.color = '#b42318';
+        aviso.textContent = 'No se pudo enviar tu queja. Intenta de nuevo en unos minutos.';
+    } finally {
+        boton.disabled = false;
+    }
 });
 
     </script>

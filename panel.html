@@ -69,13 +69,32 @@
         #entrar input { width: 100%; padding: 11px 13px; border: 1px solid var(--linea); border-radius: 10px; font-size: 15px; margin-bottom: 10px; }
         #entrar .btn { width: 100%; padding: 11px; font-size: 15px; }
         #entrarMsg { color: #b42318; font-size: 13px; min-height: 18px; margin-top: 8px; }
+        /* Quejas */
+        .quejas-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+        .quejas-cab h2 { margin: 0; }
+        .quejas-cab .seg { background: var(--fondo); margin-left: auto; }
+        .quejas-cab .seg button { color: var(--texto2); }
+        .quejas-cab .seg button.sel { background: white; color: var(--texto); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+        .pendientes { background: var(--marca-suave); color: var(--marca); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+        .queja { border-top: 1px solid var(--rejilla); padding: 14px 0; display: grid; gap: 6px; }
+        .queja:first-child { border-top: 0; }
+        .queja .q-cab { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 14px; }
+        .queja .q-cab b { font-size: 15px; }
+        .queja .q-cab a { color: var(--marca); text-decoration: none; }
+        .queja .q-fecha { color: var(--gris); font-size: 12px; margin-left: auto; }
+        .queja .q-tipo { display: inline-block; background: var(--fondo); color: var(--texto2); font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+        .queja .q-msg { font-size: 14px; color: var(--texto); white-space: pre-wrap; word-break: break-word; }
+        .queja .q-acc { display: flex; gap: 8px; flex-wrap: wrap; }
+        .queja .q-acc .btn { padding: 6px 12px; font-size: 12px; text-decoration: none; }
+        .queja.atendida { opacity: .6; }
+        .queja.atendida .q-cab b::after { content: ' · atendida'; color: #15803d; font-weight: 600; font-size: 12px; }
         @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .rejilla2 { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
     <header>
         <div class="marca">I<span>nitor</span></div>
-        <div class="titulo">Panel de estadísticas · solo para ti</div>
+        <div class="titulo">Panel de estadísticas y quejas · solo para ti</div>
         <div class="derecha" id="controles" hidden>
             <div class="seg" id="rango"><button data-d="7">7 días</button><button data-d="30" class="sel">30 días</button><button data-d="90">90 días</button></div>
             <button class="btn" id="actualizar"><i class='bx bx-refresh'></i> Actualizar</button>
@@ -99,6 +118,16 @@
             <button class="btn" id="ejemplo">Cargar datos de ejemplo</button>
             <button class="btn" id="borrarPrueba">Borrar datos de prueba</button>
         </div>
+
+        <section class="panel" id="panelQuejas" style="margin-bottom:18px">
+            <div class="quejas-cab">
+                <h2>Quejas</h2>
+                <span class="pendientes" id="qPendientes" hidden></span>
+                <div class="seg" id="qFiltro"><button data-f="pendientes" class="sel">Pendientes</button><button data-f="todas">Todas</button></div>
+            </div>
+            <div class="sub">Lo que la gente envía desde la página de quejas. Responde a su correo y márcala como atendida.</div>
+            <div id="quejas"></div>
+        </section>
 
         <section class="kpis">
             <div class="kpi"><span>Visitas</span><strong id="kVisitas">0</strong><small>veces que alguien abrió la página</small></div>
@@ -298,7 +327,59 @@
             barras($('origenes'), Object.entries(r.origenes).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, v]) => [n === 'directo' ? 'Directo (link o escrito)' : n, v]));
             $('ultima').textContent = 'Actualizado: ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
         }
+        // ---------- Quejas ----------
+        let quejas = [], filtroQuejas = 'pendientes';
+        const fechaHora = f => new Date(f).toLocaleString('es-MX', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        async function traerQuejas() {
+            if (!conServidor) { $('quejas').innerHTML = '<div class="vacio">Las quejas se ven aquí cuando Supabase está conectado.</div>'; return; }
+            const s = sesionGuardada(); if (!s) return;
+            try {
+                const r = await fetch(`${URL_BASE}/rest/v1/initor_quejas?select=id,creado,nombre,correo,tipo,mensaje,atendida&order=creado.desc&limit=500`, {
+                    headers: { apikey: CFG.clave, Authorization: 'Bearer ' + s.token }
+                });
+                if (r.status === 404) { $('quejas').innerHTML = '<div class="vacio">Falta crear la tabla de quejas: corre otra vez <b>supabase.sql</b> en Supabase.</div>'; return; }
+                if (!r.ok) throw new Error();
+                quejas = await r.json();
+                pintarQuejas();
+            } catch (e) { $('quejas').innerHTML = '<div class="vacio">No se pudieron cargar las quejas.</div>'; }
+        }
+        function pintarQuejas() {
+            const pend = quejas.filter(q => !q.atendida).length;
+            $('qPendientes').hidden = !pend; $('qPendientes').textContent = pend + (pend === 1 ? ' pendiente' : ' pendientes');
+            const lista = filtroQuejas === 'pendientes' ? quejas.filter(q => !q.atendida) : quejas;
+            if (!lista.length) { $('quejas').innerHTML = `<div class="vacio">${filtroQuejas === 'pendientes' ? 'No hay quejas pendientes.' : 'Todavía no llega ninguna queja.'}</div>`; return; }
+            $('quejas').innerHTML = lista.map(q => {
+                const asunto = encodeURIComponent('Re: tu queja en Initor' + (q.tipo ? ' (' + q.tipo + ')' : ''));
+                const cuerpo = encodeURIComponent(`Hola ${q.nombre}:\n\n\n\n---\nTu queja del ${fechaHora(q.creado)}:\n${q.mensaje}`);
+                return `<div class="queja${q.atendida ? ' atendida' : ''}">
+                    <div class="q-cab"><b>${esc(q.nombre)}</b><a href="mailto:${esc(q.correo)}">${esc(q.correo)}</a><span class="q-fecha">${fechaHora(q.creado)}</span></div>
+                    ${q.tipo ? `<div><span class="q-tipo">${esc(q.tipo)}</span></div>` : ''}
+                    <div class="q-msg">${esc(q.mensaje)}</div>
+                    <div class="q-acc">
+                        <a class="btn prim" href="mailto:${esc(q.correo)}?subject=${asunto}&body=${cuerpo}"><i class='bx bx-reply'></i> Responder</a>
+                        <button class="btn" data-copiar="${esc(q.correo)}"><i class='bx bx-copy'></i> Copiar correo</button>
+                        <button class="btn" data-atender="${q.id}" data-v="${q.atendida ? 0 : 1}">${q.atendida ? 'Marcar pendiente' : '<i class=\'bx bx-check\'></i> Marcar atendida'}</button>
+                        <button class="btn" data-borrar="${q.id}"><i class='bx bx-trash'></i> Borrar</button>
+                    </div></div>`;
+            }).join('');
+        }
+        $('qFiltro').onclick = e => { const b = e.target.closest('button'); if (!b) return; filtroQuejas = b.dataset.f; $('qFiltro').querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); pintarQuejas(); };
+        $('quejas').onclick = async e => {
+            const s = sesionGuardada(); if (!s) { mostrarEntrar(); return; }
+            const copiar = e.target.closest('[data-copiar]'), atender = e.target.closest('[data-atender]'), borrar = e.target.closest('[data-borrar]');
+            if (copiar) { try { await navigator.clipboard.writeText(copiar.dataset.copiar); copiar.textContent = 'Copiado'; } catch (err) {} return; }
+            const h = { apikey: CFG.clave, Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+            if (atender) {
+                const r = await fetch(`${URL_BASE}/rest/v1/initor_quejas?id=eq.${atender.dataset.atender}`, { method: 'PATCH', headers: h, body: JSON.stringify({ atendida: atender.dataset.v === '1' }) });
+                if (r.ok) { const q = quejas.find(x => String(x.id) === atender.dataset.atender); if (q) q.atendida = atender.dataset.v === '1'; pintarQuejas(); }
+            } else if (borrar) {
+                if (!confirm('¿Borrar esta queja? No se puede deshacer.')) return;
+                const r = await fetch(`${URL_BASE}/rest/v1/initor_quejas?id=eq.${borrar.dataset.borrar}`, { method: 'DELETE', headers: h });
+                if (r.ok) { quejas = quejas.filter(x => String(x.id) !== borrar.dataset.borrar); pintarQuejas(); }
+            }
+        };
         async function cargar() {
+            traerQuejas();
             const ev = await traerEventos(); if (ev) pintar(calcular(ev));
         }
 

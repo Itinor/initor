@@ -2,7 +2,7 @@
 -- Va en el MISMO proyecto de Supabase que miescuela: solo agrega la tabla initor_eventos.
 -- No toca ninguna tabla de miescuela, y el script de miescuela tampoco toca esta.
 -- En Supabase: SQL Editor → New query → pega todo esto → Run. Eso es todo:
--- crea la tabla de estadísticas y tu cuenta para entrar al panel (si ya existe, no la toca).
+-- crea la tabla de estadísticas, la de quejas y tu cuenta para entrar al panel (si ya existe, no la toca).
 -- Opcional: en Authentication, desactiva "Allow new users to sign up" para que nadie más cree cuentas.
 -- Se puede volver a correr sin perder los datos.
 
@@ -30,6 +30,39 @@ create policy "cualquiera registra" on public.initor_eventos for insert to anon,
 grant select on public.initor_eventos to authenticated;
 drop policy if exists "solo yo leo" on public.initor_eventos;
 create policy "solo yo leo" on public.initor_eventos for select to authenticated
+  using (lower(auth.jwt() ->> 'email') = lower('C.JH-ez@proton.me'));
+
+-- ===== Quejas (formulario de quejas.html) =====
+-- Cualquier visitante puede ENVIAR una queja; solo tú (tu correo) puedes verlas, marcarlas como atendidas o borrarlas desde el panel.
+create table if not exists public.initor_quejas (
+  id        bigint generated always as identity primary key,
+  creado    timestamptz not null default now(),
+  nombre    text not null check (char_length(nombre) between 1 and 120),
+  correo    text not null check (char_length(correo) between 3 and 200 and correo ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
+  tipo      text check (char_length(tipo) <= 120),
+  mensaje   text not null check (char_length(mensaje) between 1 and 4000),
+  atendida  boolean not null default false
+);
+create index if not exists initor_quejas_creado on public.initor_quejas (creado desc);
+
+alter table public.initor_quejas enable row level security;
+
+revoke all on public.initor_quejas from anon, authenticated;
+grant insert (nombre, correo, tipo, mensaje) on public.initor_quejas to anon, authenticated;
+drop policy if exists "cualquiera envia queja" on public.initor_quejas;
+create policy "cualquiera envia queja" on public.initor_quejas for insert to anon, authenticated with check (true);
+
+grant select, delete on public.initor_quejas to authenticated;
+grant update (atendida) on public.initor_quejas to authenticated;
+drop policy if exists "solo yo veo quejas" on public.initor_quejas;
+create policy "solo yo veo quejas" on public.initor_quejas for select to authenticated
+  using (lower(auth.jwt() ->> 'email') = lower('C.JH-ez@proton.me'));
+drop policy if exists "solo yo atiendo quejas" on public.initor_quejas;
+create policy "solo yo atiendo quejas" on public.initor_quejas for update to authenticated
+  using (lower(auth.jwt() ->> 'email') = lower('C.JH-ez@proton.me'))
+  with check (lower(auth.jwt() ->> 'email') = lower('C.JH-ez@proton.me'));
+drop policy if exists "solo yo borro quejas" on public.initor_quejas;
+create policy "solo yo borro quejas" on public.initor_quejas for delete to authenticated
   using (lower(auth.jwt() ->> 'email') = lower('C.JH-ez@proton.me'));
 
 -- ===== Tu cuenta para entrar al panel =====
