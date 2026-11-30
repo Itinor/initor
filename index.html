@@ -26,58 +26,6 @@
             color: #222;
         }
 
-        /* ---------- Barra de navegación ---------- */
-        .navbar {
-            background-color: #333;
-            padding: 12px 30px;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .marca {
-            color: white;
-            font-size: 26px;
-            font-weight: bold;
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .marca span {
-            color: #a240ff;
-        }
-
-        .enlaces {
-            display: flex;
-            gap: 10px;
-            position: relative;
-        }
-
-        .enlaces a {
-            color: white;
-            text-decoration: none;
-            padding: 15px 18px;
-            display: inline-block;
-        }
-
-        .enlaces a:hover {
-            background-color: #555;
-        }
-
-        .highlight {
-            position: absolute;
-            bottom: 0;
-            height: 3px;
-            width: 0;
-            background-color: #a240ff;
-            transition: all 0.3s ease;
-        }
-
         /* ---------- Portada con carrusel ---------- */
         .container {
             display: flex;
@@ -644,9 +592,6 @@
 
         /* ---------- Celular ---------- */
         @media (max-width: 800px) {
-            .navbar { flex-direction: column; gap: 6px; }
-            .enlaces { flex-wrap: wrap; justify-content: center; gap: 0; }
-            .enlaces a { padding: 10px 12px; }
             .container { flex-direction: column; padding-top: 200px; }
             .text-section, .carousel { width: 100%; }
             .text-section { padding: 30px 25px; }
@@ -670,8 +615,8 @@
             <a href="#video" data-evento="Menú: Video">Video</a>
             <a href="quejas.html" data-evento="Menú: Quejas">Quejas</a>
             <span class="iconos-nav">
-            <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
-        </span>
+                <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
+            </span>
             <div class="highlight"></div>
         </div>
     </nav>
@@ -841,7 +786,6 @@
     <!-- Video -->
     <section id="video" class="section blanco" data-seccion="Video">
         <h2>Míralo funcionando</h2>
-        <p>Un recorrido por miescuela.com: la dirección, una profesora, una mamá con dos hijos y los alumnos.</p>
         <div class="video-marco video-grande" data-revela>
             <video src="video/miescuela_promo.mp4" data-video="Video de miescuela.com" poster="video/miescuela_portada.jpg" controls muted playsinline preload="metadata"></video>
         </div>
@@ -851,7 +795,7 @@
     <section id="contacto" class="section llamado" data-seccion="Demostración">
         <h2 data-revela>¿Lo quieres en tu escuela?</h2>
         <p>Escríbenos y te mostramos miescuela.com funcionando con datos de prueba, a la medida de tus necesidades.</p>
-        <a class="correo" href="mailto:C.JH-ez@proton.me?subject=Demostraci%C3%B3n%20de%20miescuela.com" data-copiar="C.JH-ez@proton.me" data-evento="Correo: Quiero una demostración" title="Clic para copiar el correo"><i class='bx bx-envelope'></i><span>C.JH-ez@proton.me</span><i class='bx bx-copy copiar-ico'></i></a>
+        <a class="correo" href="mailto:contacto@initor.com.mx?subject=Demostraci%C3%B3n%20de%20miescuela.com" data-copiar="contacto@initor.com.mx" data-evento="Correo: Quiero una demostración" title="Clic para copiar el correo"><i class='bx bx-envelope'></i><span>contacto@initor.com.mx</span><i class='bx bx-copy copiar-ico'></i></a>
         <small class="pista-copiar">Clic para copiarlo</small>
     </section>
 
@@ -873,7 +817,7 @@
             </div>
             <div class="contacto">
                 <h3>Contáctanos</h3>
-                <a class="correo" href="mailto:C.JH-ez@proton.me" data-copiar="C.JH-ez@proton.me" data-evento="Correo de contacto" title="Clic para copiar el correo"><i class='bx bx-envelope'></i><span>C.JH-ez@proton.me</span><i class='bx bx-copy copiar-ico'></i></a>
+                <a class="correo" href="mailto:contacto@initor.com.mx" data-copiar="contacto@initor.com.mx" data-evento="Correo de contacto" title="Clic para copiar el correo"><i class='bx bx-envelope'></i><span>contacto@initor.com.mx</span><i class='bx bx-copy copiar-ico'></i></a>
                 <small class="pista-copiar">Clic para copiarlo</small>
             </div>
         </div>
@@ -892,19 +836,6 @@
         }
 
         if (images.length > 1) setInterval(showNextImage, 3000);
-
-        // Línea morada debajo del enlace seleccionado
-        const items = document.querySelectorAll('.enlaces > a');
-        const highlight = document.querySelector('.highlight');
-
-        function moveHighlight(item) {
-            highlight.style.width = item.offsetWidth + 'px';
-            highlight.style.left = item.offsetLeft + 'px';
-        }
-
-        items.forEach(item => {
-            item.addEventListener('click', () => moveHighlight(item));
-        });
 
         // ---------- Detalle de cada servicio (doble clic) ----------
         const DETALLES = {
@@ -1031,6 +962,7 @@
         // Año automático en el pie de página
         document.getElementById('anio').textContent = new Date().getFullYear();
     </script>
+    <script src="js/nav.js"></script>
     <script src="js/ambiente.js"></script>
     <script src="js/config.js"></script>
     <script src="js/estadisticas.js"></script>

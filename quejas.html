@@ -21,7 +21,7 @@
         body {
             background-color: #f4f4f4;
             text-align: center;
-            padding-top: 60px; /* Ajustar el espacio para que no se tape el título */
+            padding-top: 70px; /* Espacio para que la barra no tape el título */
         }
 
         h1 {
@@ -29,32 +29,7 @@
             padding-top: 20px;
         }
 
-        /* Barra de navegación */
-        .navbar {
-            background-color: #333;
-            padding: 20px;
-            text-align: center;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            padding: 15px 20px;
-            display: inline-block;
-            position: relative;
-        }
-
-        .navbar a:hover {
-            background-color: #555;
-        }
+        @media (max-width: 800px) { body { padding-top: 150px; } }
 
         .h1-container h1 {
              text-align: center;
@@ -131,15 +106,21 @@
 <body>
 
     <!-- Barra de navegación -->
-    <div class="navbar">
-        <a href="index.html">Inicio</a>
-        <a href="index.html#quienes-somos">¿Qué somos?</a>
-        <a href="index.html#que-hacemos">¿Qué hace Initor?</a>
-        <a href="quejas.html">Quejas</a>
-        <span class="iconos-nav">
-            <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
-        </span>
-    </div>
+    <nav class="navbar">
+        <a href="index.html#inicio" class="marca">I<span>nitor</span></a>
+        <div class="enlaces">
+            <a href="index.html#inicio" data-evento="Menú: Inicio">Inicio</a>
+            <a href="index.html#para-quien" data-evento="Menú: Para quién">Para quién</a>
+            <a href="index.html#funciones" data-evento="Menú: Funciones">Funciones</a>
+            <a href="index.html#por-que" data-evento="Menú: ¿Por qué?">¿Por qué?</a>
+            <a href="index.html#video" data-evento="Menú: Video">Video</a>
+            <a href="quejas.html" data-evento="Menú: Quejas" aria-current="page">Quejas</a>
+            <span class="iconos-nav">
+                <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
+            </span>
+            <div class="highlight"></div>
+        </div>
+    </nav>
     
     <div class="h1-container">
     <h1>Enviar Queja</h1>
@@ -254,6 +235,7 @@ document.getElementById('formQueja').addEventListener('submit', async function (
 
     <footer class="pie-mini"><span>© Initor</span><span class="pie-musica"><button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button><span>Música ambiental</span></span></footer>
 
+    <script src="js/nav.js"></script>
     <script src="js/ambiente.js"></script>
     <script src="js/config.js"></script>
     <script src="js/estadisticas.js"></script>

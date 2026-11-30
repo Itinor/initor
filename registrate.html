@@ -92,25 +92,6 @@ footer {
     text-align: center;
 }
 
-        /* Estilo de la barra de navegación */
-        .navbar {
-            background-color: rgba(51, 51, 51, 0.8);
-            padding: 20px;
-            text-align: center;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            padding: 15px 20px;
-            display: inline-block;
-        }
-
         /* Contenedor principal del login */
         .container {
             background: rgba(255, 255, 255, 0.1);
@@ -239,15 +220,21 @@ footer {
         100% { transform: translateX(0); }
     }
 </style>
-    <div class="navbar">
-        <a href="index.html">Inicio</a>
-        <a href="index.html#quienes-somos">¿Qué somos?</a>
-        <a href="index.html#que-hacemos">¿Qué hace Initor?</a>
-        <a href="quejas.html">Quejas</a>
-        <span class="iconos-nav">
-            <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
-        </span>
-    </div>
+    <nav class="navbar">
+        <a href="index.html#inicio" class="marca">I<span>nitor</span></a>
+        <div class="enlaces">
+            <a href="index.html#inicio" data-evento="Menú: Inicio">Inicio</a>
+            <a href="index.html#para-quien" data-evento="Menú: Para quién">Para quién</a>
+            <a href="index.html#funciones" data-evento="Menú: Funciones">Funciones</a>
+            <a href="index.html#por-que" data-evento="Menú: ¿Por qué?">¿Por qué?</a>
+            <a href="index.html#video" data-evento="Menú: Video">Video</a>
+            <a href="quejas.html" data-evento="Menú: Quejas">Quejas</a>
+            <span class="iconos-nav">
+                <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión" aria-current="page"><i class='bx bxs-user-circle'></i></a>
+            </span>
+            <div class="highlight"></div>
+        </div>
+    </nav>
 
     <div class="container">
         <div class="logo">I</div>
@@ -273,6 +260,7 @@ footer {
     </div>
     <footer class="pie-mini pie-fijo"><span class="pie-musica"><button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button><span>Música ambiental</span></span></footer>
 
+    <script src="js/nav.js"></script>
     <script src="js/ambiente.js"></script>
     <script>
     // Inicio de sesión real: entra con tu cuenta de Supabase y te lleva al panel
