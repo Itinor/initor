@@ -19,7 +19,7 @@ HTML, CSS y JavaScript sin frameworks.
 | `supabase.sql` | Tablas y permisos de las estadísticas y las quejas |
 | `video/`, `musica/` | Recorridos de los proyectos y música ambiental |
 
-Las imágenes del carrusel están en `img/carrusel/` (miescuela.com: dirección, profesores, familias, celular y computadora). El video principal es `video/miescuela_promo.mp4`.
+Las imágenes del carrusel están en `img/carrusel/` (miescuela: dirección, profesores, familias, celular y computadora). El video principal es `video/miescuela_promo.mp4`.
 
 ## Probarla en tu computadora
 
