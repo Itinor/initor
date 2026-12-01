@@ -30,11 +30,16 @@
         .encabezado h1 span { color: #a240ff; }
         .encabezado p { color: #555; font-size: 17px; line-height: 1.5; max-width: 620px; margin: 12px auto 0; }
 
+        /* Filas de 3; la última fila (2 tarjetas) queda centrada */
         .rejilla {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 18px;
         }
+        .rejilla .tarjeta { flex: 0 1 calc((100% - 36px) / 3); }
+        .rejilla .tarjeta.estrella { flex-basis: 100%; }
+        @media (max-width: 800px) { .rejilla .tarjeta { flex-basis: 100%; } }
 
         .tarjeta {
             background: white;
@@ -50,7 +55,6 @@
         .tarjeta p { color: #555; line-height: 1.5; font-size: 15px; }
 
         .tarjeta.estrella {
-            grid-column: 1 / -1;
             background: linear-gradient(135deg, #2b1640, #4c1d95);
             color: white;
             border-top: none;
