@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Más productos | Initor</title>
+    <meta name="description" content="Además de miescuela, en Initor hacemos mensajería cifrada, protección de datos, páginas web a la medida, pagos en línea y herramientas personalizadas.">
+    <link rel="icon" href="img/icono.png" type="image/png">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="css/comun.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            background-color: #f4f4f4;
+            color: #222;
+            padding-top: 70px; /* Espacio para que la barra no tape el título */
+        }
+
+        @media (max-width: 800px) { body { padding-top: 150px; } }
+
+        .productos {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px 20px;
+        }
+
+        .encabezado { text-align: center; margin-bottom: 36px; }
+        .encabezado h1 { font-size: 34px; }
+        .encabezado h1 span { color: #a240ff; }
+        .encabezado p { color: #555; font-size: 17px; line-height: 1.5; max-width: 620px; margin: 12px auto 0; }
+
+        .rejilla {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #e9d5ff;
+            text-align: left;
+        }
+
+        .tarjeta i { font-size: 30px; color: #a240ff; }
+        .tarjeta h2 { font-size: 19px; margin: 10px 0 8px; }
+        .tarjeta p { color: #555; line-height: 1.5; font-size: 15px; }
+
+        .tarjeta.estrella {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #2b1640, #4c1d95);
+            color: white;
+            border-top: none;
+        }
+        .tarjeta.estrella i { color: #c084fc; }
+        .tarjeta.estrella p { color: #e9d5ff; }
+        .etiqueta {
+            display: inline-block;
+            background: rgba(192, 132, 252, 0.2);
+            color: #e9d5ff;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .llamado {
+            text-align: center;
+            margin: 40px auto 0;
+            color: #444;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .llamado a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            background: #a240ff;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+        .llamado a:hover { background: #8b2be2; }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <a href="index.html#inicio" class="marca">I<span>nitor</span></a>
+        <div class="enlaces">
+            <a href="index.html#inicio" data-evento="Menú: Inicio">Inicio</a>
+            <a href="index.html#para-quien" data-evento="Menú: Para quién">Para quién</a>
+            <a href="index.html#funciones" data-evento="Menú: Funciones">Funciones</a>
+            <a href="index.html#por-que" data-evento="Menú: ¿Por qué?">¿Por qué?</a>
+            <a href="index.html#video" data-evento="Menú: Video">Video</a>
+            <a href="quejas.html" data-evento="Menú: Quejas">Quejas</a>
+            <span class="iconos-nav">
+                <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
+            </span>
+            <div class="highlight"></div>
+        </div>
+    </nav>
+
+    <main class="productos">
+        <div class="encabezado">
+            <h1><span>+</span> Productos</h1>
+            <p>Además de miescuela, en Initor desarrollamos software a la medida. Estas son otras cosas que hacemos.</p>
+        </div>
+
+        <div class="rejilla">
+            <div class="tarjeta estrella">
+                <span class="etiqueta">★ Proyecto estrella</span>
+                <i class='bx bx-cctv'></i>
+                <h2>Detección de cámaras en movimiento</h2>
+                <p>Nuestro proyecto principal fuera de la educación. Escríbenos para conocer cómo funciona.</p>
+            </div>
+            <div class="tarjeta">
+                <i class='bx bx-message-square-detail'></i>
+                <h2>Mensajería cifrada</h2>
+                <p>Comunicación privada para tu empresa o tu equipo de trabajo.</p>
+            </div>
+            <div class="tarjeta">
+                <i class='bx bx-lock-alt'></i>
+                <h2>Cifrado y protección de datos</h2>
+                <p>Guardamos la información sensible de forma que solo quien debe pueda leerla.</p>
+            </div>
+            <div class="tarjeta">
+                <i class='bx bx-globe'></i>
+                <h2>Páginas web a la medida</h2>
+                <p>Tu página propia, con tu dominio y tu correo profesional.</p>
+            </div>
+            <div class="tarjeta">
+                <i class='bx bx-credit-card'></i>
+                <h2>Páginas con métodos de pago</h2>
+                <p>Páginas propias conectadas a métodos de pago para cobrar en línea.</p>
+            </div>
+            <div class="tarjeta">
+                <i class='bx bx-wrench'></i>
+                <h2>Herramientas personalizadas</h2>
+                <p>Sistemas hechos a la necesidad de tu negocio: citas, inventario, paneles y más.</p>
+            </div>
+        </div>
+
+        <div class="llamado">
+            ¿Te interesa alguno? Cuéntanos qué necesitas.<br>
+            <a href="mailto:contacto@initor.com.mx" data-evento="Productos: correo"><i class='bx bx-envelope'></i> contacto@initor.com.mx</a>
+        </div>
+    </main>
+
+    <footer class="pie-mini"><span>© Initor</span><span class="pie-musica"><button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button><span>Música ambiental</span></span></footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/ambiente.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/estadisticas.js"></script>
+</body>
+</html>

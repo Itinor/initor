@@ -437,14 +437,13 @@
         }
 
         /* ---------- Más productos (pie de página) ---------- */
-        .mas-productos h3 { color: white; font-size: 17px; margin-bottom: 12px; }
+        .mas-productos h3 { font-size: 17px; margin-bottom: 4px; }
+        .mas-productos h3 a { color: white; text-decoration: none; }
+        .mas-productos h3 a:hover { color: #c084fc; }
         .mas-productos h3 span { color: #c084fc; }
-        .mas-productos ul { list-style: none; padding: 0; margin: 0; }
-        .mas-productos li { position: relative; padding-left: 16px; margin-bottom: 7px; line-height: 1.4; }
-        .mas-productos li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: #a240ff; }
-        .mas-productos li.estrella { color: white; }
-        .mas-productos li.estrella::before { content: '★'; width: auto; height: auto; background: none; color: #c084fc; top: 0; font-size: 12px; }
-        .mas-productos .estrella small { display: block; color: #c084fc; font-size: 12px; }
+        .mas-productos p { max-width: 260px; }
+        .ver-productos { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; color: #c084fc; text-decoration: none; font-weight: bold; }
+        .ver-productos:hover { color: white; }
 
         .correo { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: copy; }
         .correo .copiar-ico { font-size: 16px; opacity: 0.6; }
@@ -826,15 +825,9 @@
                 <p>Creadores de miescuela: control escolar para la dirección, los docentes, los estudiantes y las familias.</p>
             </div>
             <div class="mas-productos">
-                <h3><span>+</span> Productos</h3>
-                <ul>
-                    <li>Mensajería cifrada</li>
-                    <li>Cifrado y protección de datos</li>
-                    <li>Páginas web a la medida</li>
-                    <li>Páginas con métodos de pago integrados</li>
-                    <li>Herramientas personalizadas</li>
-                    <li class="estrella">Detección de cámaras en movimiento<small>Proyecto estrella</small></li>
-                </ul>
+                <h3><a href="productos.html" data-evento="Pie: + Productos"><span>+</span> Productos</a></h3>
+                <p>Mensajería cifrada, protección de datos, páginas web y más.</p>
+                <a class="ver-productos" href="productos.html" data-evento="Pie: Ver productos">Ver productos <i class='bx bx-right-arrow-alt'></i></a>
             </div>
             <div class="contacto">
                 <h3>Contáctanos</h3>
