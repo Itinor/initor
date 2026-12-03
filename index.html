@@ -670,7 +670,7 @@
         <div class="portada-video">
             <div class="video-marco">
                 <video id="video-portada" src="video/miescuela_promo.mp4" data-video="Video de miescuela (portada)" poster="video/miescuela_portada.jpg" autoplay muted loop playsinline preload="auto"></video>
-                <button type="button" class="sonido" id="activar-sonido" data-evento="Portada: activar sonido"><i class='bx bx-volume-full'></i> Activar sonido</button>
+                <button type="button" class="sonido" id="ver-grande" data-evento="Portada: ver video en grande"><i class='bx bx-fullscreen'></i> Ver en grande</button>
             </div>
             <small>miescuela por dentro, en menos de un minuto</small>
         </div>
@@ -866,19 +866,18 @@
 
         if (images.length > 1) setInterval(showNextImage, 3000);
 
-        // Video de la portada: empieza solo, sin sonido (los navegadores solo dejan así).
-        // Con «Activar sonido» vuelve al inicio con audio y controles.
+        // Video de la portada: empieza solo y en silencio, en bucle.
+        // «Ver en grande» lo regresa al inicio y lo abre en pantalla completa.
         const vPortada = document.getElementById('video-portada');
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vPortada.removeAttribute('autoplay'); vPortada.pause(); vPortada.controls = true; }
-        document.getElementById('activar-sonido').addEventListener('click', e => {
-            e.currentTarget.remove();
-            vPortada.muted = false;
-            vPortada.loop = false;
+        document.getElementById('ver-grande').addEventListener('click', () => {
             vPortada.currentTime = 0;
             vPortada.controls = true;
             vPortada.play();
+            const pc = vPortada.requestFullscreen || vPortada.webkitEnterFullscreen || vPortada.webkitRequestFullscreen;
+            if (pc) { try { const r = pc.call(vPortada); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
         });
-        // ---------- Detalle de cada servicio (doble clic) ----------
+        document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) vPortada.controls = false; });        // ---------- Detalle de cada servicio (doble clic) ----------
         const DETALLES = {
             direccion: {
                 icono: 'bx-buildings', titulo: 'Dirección y control escolar', video: true,
