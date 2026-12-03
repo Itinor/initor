@@ -99,9 +99,9 @@ html.desplazando *::-webkit-scrollbar-thumb { background: var(--color-barra); }
 
 /* --- Secciones que aparecen suavemente al llegar a ellas --- */
 .revela {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    opacity: 0.25;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .revela.visto {
@@ -181,3 +181,7 @@ html.desplazando *::-webkit-scrollbar-thumb { background: var(--color-barra); }
     .navbar .enlaces { flex-wrap: wrap; justify-content: center; gap: 0; }
     .navbar .enlaces > a { padding: 10px 12px; }
 }
+
+/* --- Botón «Demostración» en la barra --- */
+.navbar .enlaces > a.nav-demo { background: #a240ff; color: white; border-radius: 999px; margin-left: 6px; font-weight: bold; }
+.navbar .enlaces > a.nav-demo:hover { background: #8735cc; }

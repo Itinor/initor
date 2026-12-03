@@ -43,7 +43,7 @@
         }, { threshold: 0.1 });
         porRevelar.forEach((el, i) => {
             el.classList.add('revela');
-            el.style.transitionDelay = (i % 6) * 70 + 'ms';
+            el.style.transitionDelay = (i % 3) * 40 + 'ms';
             observador.observe(el);
         });
     }
