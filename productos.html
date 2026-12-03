@@ -92,6 +92,24 @@
             font-weight: bold;
         }
         .llamado a:hover { background: #8b2be2; }
+
+        a.tarjeta.enlace { text-decoration: none; color: inherit; display: block; transition: transform .2s ease, box-shadow .2s ease; }
+        a.tarjeta.enlace:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(91,33,182,0.15); }
+        .tarjeta .ver { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; color: #a240ff; font-weight: bold; font-size: 14px; }
+        .tarjeta .ver i { font-size: 18px; color: inherit; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        .destacado { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; margin-top: 44px; background: white; border-radius: 18px; padding: 28px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+        .video-vertical { border-radius: 16px; overflow: hidden; background: #1a0b2e; aspect-ratio: 9 / 16; box-shadow: 0 14px 34px rgba(76,29,149,0.3); }
+        .video-vertical video { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .etiqueta-clara { display: inline-flex; align-items: center; gap: 6px; background: #f3e8ff; color: #6b21a8; font-weight: bold; font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+        .destacado-texto h2 { font-size: 26px; margin: 14px 0 10px; line-height: 1.25; }
+        .destacado-texto p { color: #555; line-height: 1.6; }
+        .destacado-texto ul { list-style: none; margin: 16px 0 22px; }
+        .destacado-texto li { color: #444; line-height: 1.9; }
+        .destacado-texto li::before { content: "✓  "; color: #a240ff; font-weight: bold; }
+        .boton-datos { display: inline-flex; align-items: center; gap: 8px; background: #a240ff; color: white; text-decoration: none; font-weight: bold; padding: 12px 22px; border-radius: 999px; }
+        .boton-datos:hover { background: #8735cc; }
+        @media (max-width: 800px) { html { scroll-padding-top: 190px; } .destacado { grid-template-columns: 1fr; } .video-vertical { max-width: 320px; margin: 0 auto; } }
     </style>
 </head>
 <body>
@@ -131,11 +149,12 @@
                 <h2>Mensajería cifrada</h2>
                 <p>Comunicación privada para tu empresa o tu equipo de trabajo.</p>
             </div>
-            <div class="tarjeta">
+            <a class="tarjeta enlace" href="#datos" data-evento="Productos: ver datos">
                 <i class='bx bx-lock-alt'></i>
                 <h2>Cifrado y protección de datos</h2>
                 <p>Guardamos la información sensible de forma que solo quien debe pueda leerla.</p>
-            </div>
+                <span class="ver">Ver video <i class='bx bx-right-arrow-alt'></i></span>
+            </a>
             <div class="tarjeta">
                 <i class='bx bx-globe'></i>
                 <h2>Páginas web a la medida</h2>
@@ -152,6 +171,24 @@
                 <p>Sistemas hechos a la necesidad de tu negocio: citas, inventario, paneles y más.</p>
             </div>
         </div>
+
+
+        <section id="datos" class="destacado" data-seccion="Productos: datos">
+            <div class="video-vertical">
+                <video src="video/comercial_datos.mp4" data-video="Comercial: protección de datos" poster="video/comercial_datos_portada.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="destacado-texto">
+                <span class="etiqueta-clara"><i class='bx bx-lock-alt'></i> Cifrado y protección de datos</span>
+                <h2>Protege tus datos, tu información privada y tus datos sensibles</h2>
+                <p>Si los datos de tus clientes viven en un Excel, en una libreta o en WhatsApp, cualquiera que llegue a ellos los puede leer. Los ciframos y los guardamos para que solo los vea quien debe.</p>
+                <ul>
+                    <li>Datos de clientes, pacientes o alumnos</li>
+                    <li>Expedientes, saldos y documentos</li>
+                    <li>Cada persona entra con su cuenta y ve solo lo suyo</li>
+                </ul>
+                <a class="boton-datos" href="mailto:contacto@initor.com.mx?subject=Protecci%C3%B3n%20de%20datos" data-evento="Productos: datos, quiero información"><i class='bx bx-envelope'></i> Quiero información</a>
+            </div>
+        </section>
 
         <div class="llamado">
             ¿Te interesa alguno? Cuéntanos qué necesitas.<br>

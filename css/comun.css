@@ -185,3 +185,6 @@ html.desplazando *::-webkit-scrollbar-thumb { background: var(--color-barra); }
 /* --- Botón «Demostración» en la barra --- */
 .navbar .enlaces > a.nav-demo { background: #a240ff; color: white; border-radius: 999px; margin-left: 6px; font-weight: bold; }
 .navbar .enlaces > a.nav-demo:hover { background: #8735cc; }
+
+/* En celular la barra ocupa varias líneas: sin línea morada para que no quede chueca */
+@media (max-width: 800px) { .navbar .highlight { display: none; } }
