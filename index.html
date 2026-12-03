@@ -32,7 +32,7 @@
             min-height: 90vh;
             transform-origin: top center;
             will-change: opacity, transform;
-            background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0.6));
+            background: radial-gradient(circle at 78% 40%, #eadbff 0%, rgba(234, 219, 255, 0) 55%), linear-gradient(180deg, #ffffff, #f8f3ff);
             padding-top: 70px;
         }
 
@@ -424,6 +424,9 @@
         .correo:hover { background: #a240ff; border-color: #a240ff; }
         .correo i { font-size: 20px; }
 
+        .pie-enlace { color: #bbb; text-decoration: none; }
+        .pie-enlace:hover { color: #c084fc; }
+
         .pie-final {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding: 12px 30px;
@@ -599,6 +602,23 @@
             .botones .boton { text-align: center; }
         }
 
+
+        /* ---------- Rediseño: etiquetas y video en la portada ---------- */
+        .ventajas { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 26px; }
+        .ventajas span { display: inline-flex; align-items: center; gap: 6px; background: white; border: 1px solid #e9d5ff; color: #4c1d95; font-size: 14px; font-weight: bold; padding: 7px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(91, 33, 182, 0.06); }
+        .ventajas i { color: #a240ff; font-size: 17px; }
+        .portada-video { width: 50%; display: flex; flex-direction: column; justify-content: center; padding: 40px 50px 40px 10px; }
+        .portada-video .video-marco { position: relative; margin: 0; border: 6px solid white; box-shadow: 0 24px 60px rgba(76, 29, 149, 0.25); }
+        .portada-video .sonido { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(20, 8, 36, 0.7); color: white; border: none; font-size: 14px; font-weight: bold; padding: 8px 14px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(4px); }
+        .portada-video .sonido:hover { background: #a240ff; }
+        .portada-video .sonido i { font-size: 18px; }
+        .portada-video small { text-align: center; color: #6b5b80; margin-top: 12px; font-size: 13px; }
+        /* Tarjetas de «Todo lo que hace» más compactas */
+        .servicios .servicio { padding: 20px 20px; }
+        .servicios .servicio i { font-size: 30px; margin-bottom: 8px; }
+        .servicios .servicio h3 { font-size: 18px; margin-bottom: 6px; }
+        @media (max-width: 800px) { .portada-video { width: 100%; padding: 0 25px 40px; } }
+
         /* ---------- Celular ---------- */
         @media (max-width: 800px) {
             .container { flex-direction: column; padding-top: 200px; }
@@ -621,8 +641,8 @@
             <a href="#para-quien" data-evento="Menú: Para quién">Para quién</a>
             <a href="#funciones" data-evento="Menú: Funciones">Funciones</a>
             <a href="#por-que" data-evento="Menú: ¿Por qué?">¿Por qué?</a>
-            <a href="#video" data-evento="Menú: Video">Video</a>
-            <a href="quejas.html" data-evento="Menú: Quejas">Quejas</a>
+            <a href="productos.html" data-evento="Menú: Productos">Productos</a>
+            <a href="#contacto" class="nav-demo" data-evento="Menú: Demostración">Demostración</a>
             <span class="iconos-nav">
                 <a href="registrate.html" data-evento="Ícono de cuenta" class="icono-nav" title="Iniciar sesión" aria-label="Iniciar sesión"><i class='bx bxs-user-circle'></i></a>
             </span>
@@ -637,17 +657,22 @@
             <h1>Toda tu escuela en <span>un mismo sistema</span></h1>
             <p>Administra alumnos, profesores, grupos, calificaciones, asistencia, tareas, pagos y comunicación escolar desde un mismo lugar.</p>
             <p class="para-quien">Una plataforma para la dirección, los docentes, los estudiantes y las familias.</p>
+            <div class="ventajas">
+                <span><i class='bx bxs-graduation'></i> De kínder a universidad</span>
+                <span><i class='bx bx-transfer-alt'></i> Migración de datos gratis</span>
+                <span><i class='bx bx-devices'></i> Sin instalar nada</span>
+            </div>
             <div class="botones">
-                <a href="#video" class="boton" data-evento="Botón: Ver el video">Ver el video</a>
-                <a href="#contacto" class="boton secundario" data-evento="Botón: Quiero una demostración">Quiero una demostración</a>
+                <a href="#contacto" class="boton" data-evento="Botón: Quiero una demostración">Quiero una demostración</a>
+                <a href="#funciones" class="boton secundario" data-evento="Botón: Ver funciones">Ver qué hace</a>
             </div>
         </div>
-        <div class="carousel">
-            <img src="img/carrusel/direccion.webp" alt="miescuela: resumen de la escuela para la dirección" class="active">
-            <img src="img/carrusel/profesores.webp" alt="miescuela: pase de lista de una profesora">
-            <img src="img/carrusel/familias.webp" alt="miescuela: una mamá con sus dos hijos en una sola cuenta">
-            <img src="img/carrusel/celulares.webp" alt="miescuela en el celular: vistas de alumno, mamá y profesora">
-            <img src="img/carrusel/computadora.webp" alt="miescuela en una computadora: inicio del alumno">
+        <div class="portada-video">
+            <div class="video-marco">
+                <video id="video-portada" src="video/miescuela_promo.mp4" data-video="Video de miescuela (portada)" poster="video/miescuela_portada.jpg" autoplay muted loop playsinline preload="auto"></video>
+                <button type="button" class="sonido" id="ver-grande" data-evento="Portada: ver video en grande"><i class='bx bx-fullscreen'></i> Ver en grande</button>
+            </div>
+            <small>miescuela por dentro, en menos de un minuto</small>
         </div>
     </header>
 
@@ -656,9 +681,7 @@
         <h2 data-revela>Deja de juntar la escuela en Excel, WhatsApp y papel</h2>
         <p>miescuela reúne en un solo sistema todo lo que hoy está repartido. Cada persona entra con su matrícula y ve solo lo que le corresponde: la dirección, toda la escuela; el profesor, sus grupos; la familia, a sus hijos; el alumno, lo suyo.</p>
         <div class="datos-rapidos" data-revela>
-            <span class="dato"><i class='bx bxs-graduation'></i> De kínder a universidad</span>
             <span class="dato"><i class='bx bx-devices'></i> Celular y computadora</span>
-            <span class="dato"><i class='bx bx-download'></i> Sin instalar nada</span>
             <span class="dato"><i class='bx bx-lock-alt'></i> Cada quien ve lo suyo</span>
         </div>
     </section>
@@ -666,31 +689,31 @@
     <!-- Para quién -->
     <section id="para-quien" class="section" data-seccion="Para quién">
         <h2>Una plataforma, cuatro miradas</h2>
-        <p>La misma escuela, vista por cada quien a su medida. Dale doble clic a cualquiera para ver más.</p>
+        <p>La misma escuela, vista por cada quien a su medida. Dale clic a cualquiera para ver más.</p>
         <div class="roles">
             <div class="servicio rol" data-revela data-detalle="direccion" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-buildings'></i>
                 <h3>Dirección</h3>
                 <ul><li>Toda la escuela de un vistazo</li><li>Alumnos, grupos y profesores</li><li>Pagos y boletas</li><li>Permisos de su personal</li></ul>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio rol" data-revela data-detalle="docentes" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-chalkboard'></i>
                 <h3>Docentes</h3>
                 <ul><li>Su horario y sus grupos</li><li>Pase de lista</li><li>Tareas y calificaciones</li><li>Mensajes con su grupo</li></ul>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio rol" data-revela data-detalle="estudiantes" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-user'></i>
                 <h3>Estudiantes</h3>
                 <ul><li>Calificaciones y faltas</li><li>Tareas y entregas</li><li>Horario y exámenes</li><li>Mensajes con sus maestros</li></ul>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio rol" data-revela data-detalle="familias" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-group'></i>
                 <h3>Familias</h3>
                 <ul><li>Todos sus hijos en una cuenta</li><li>Asistencia al momento</li><li>Calificaciones y tareas</li><li>Colegiaturas</li></ul>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
         </div>
     </section>
@@ -704,55 +727,55 @@
                 <i class='bx bx-id-card'></i>
                 <h3>Alumnos</h3>
                 <p>Expediente de cada alumno: datos, grupo, horario, tutor y asistencia en una sola ficha.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="profesores" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-chalkboard'></i>
                 <h3>Profesores y grupos</h3>
                 <p>Grupos por nivel, materias, horarios y salones. Cada profesor ve solo sus grupos.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="calificaciones" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-spreadsheet'></i>
                 <h3>Calificaciones y boletas</h3>
                 <p>Los profesores califican y las boletas de todo el grupo salen con el formato de tu escuela.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="asistencia" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-calendar-check'></i>
                 <h3>Asistencia</h3>
                 <p>Pase de lista con presente, retardo o falta. Los papás lo ven al momento.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="tareas" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-task'></i>
                 <h3>Tareas</h3>
                 <p>Se dejan, se entregan y se califican en línea, con quién entregó y qué falta revisar.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="pagos" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-credit-card'></i>
                 <h3>Pagos y colegiaturas</h3>
                 <p>Lo que debe cada familia, por hijo, con referencias y recordatorios.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="comunicacion" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-message-rounded-dots'></i>
                 <h3>Comunicación escolar</h3>
                 <p>Avisos de la escuela, mensajes al grupo o a un papá, con fotos, audios y archivos.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="calendario" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-calendar'></i>
                 <h3>Calendario escolar</h3>
                 <p>Exámenes, días sin clases y eventos, visibles para cada quien según su grupo.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
             <div class="servicio" data-revela data-detalle="excel" tabindex="0" role="button" aria-haspopup="dialog">
                 <i class='bx bx-upload'></i>
                 <h3>Empieza con tu Excel</h3>
                 <p>Sube tus listas de alumnos, profesores y familias; el sistema arma los grupos y las cuentas.</p>
-                <p class="pista"><i class='bx bx-pointer'></i> Doble clic para ver más</p>
+                <p class="pista">Ver más <i class='bx bx-right-arrow-alt'></i></p>
             </div>
         </div>
     </section>
@@ -792,14 +815,6 @@
         </div>
     </section>
 
-    <!-- Video -->
-    <section id="video" class="section blanco" data-seccion="Video">
-        <h2>Míralo funcionando</h2>
-        <div class="video-marco video-grande" data-revela>
-            <video src="video/miescuela_promo.mp4" data-video="Video de miescuela" poster="video/miescuela_portada.jpg" controls muted playsinline preload="metadata"></video>
-        </div>
-    </section>
-
     <!-- Llamado -->
     <section id="contacto" class="section llamado" data-seccion="Demostración">
         <h2 data-revela>¿Lo quieres en tu escuela?</h2>
@@ -835,7 +850,7 @@
                 <small class="pista-copiar">Clic para copiarlo</small>
             </div>
         </div>
-        <div class="pie-final"><span>© <span id="anio"></span> Initor. Todos los derechos reservados.</span><span class="pie-musica"><button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button><span>Música ambiental</span></span></div>
+        <div class="pie-final"><span>© <span id="anio"></span> Initor. Todos los derechos reservados.</span><a href="quejas.html" class="pie-enlace" data-evento="Pie: Quejas">Quejas y sugerencias</a><span class="pie-musica"><button type="button" id="boton-musica" data-evento="Botón de música" class="icono-nav icono-musica" title="Activar música" aria-label="Activar música"><i class='bx bx-volume-mute'></i></button><span>Música ambiental</span></span></div>
     </footer>
 
     <script>
@@ -851,7 +866,18 @@
 
         if (images.length > 1) setInterval(showNextImage, 3000);
 
-        // ---------- Detalle de cada servicio (doble clic) ----------
+        // Video de la portada: empieza solo y en silencio, en bucle.
+        // «Ver en grande» lo regresa al inicio y lo abre en pantalla completa.
+        const vPortada = document.getElementById('video-portada');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vPortada.removeAttribute('autoplay'); vPortada.pause(); vPortada.controls = true; }
+        document.getElementById('ver-grande').addEventListener('click', () => {
+            vPortada.currentTime = 0;
+            vPortada.controls = true;
+            vPortada.play();
+            const pc = vPortada.requestFullscreen || vPortada.webkitEnterFullscreen || vPortada.webkitRequestFullscreen;
+            if (pc) { try { const r = pc.call(vPortada); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+        });
+        document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) vPortada.controls = false; });        // ---------- Detalle de cada servicio (doble clic) ----------
         const DETALLES = {
             direccion: {
                 icono: 'bx-buildings', titulo: 'Dirección y control escolar', video: true,
@@ -959,14 +985,7 @@
         ventana.addEventListener('click', e => { if (e.target === ventana) cerrarDetalle(); });
 
         document.querySelectorAll('.servicio[data-detalle]').forEach(tarjeta => {
-            tarjeta.addEventListener('dblclick', () => abrirDetalle(tarjeta.dataset.detalle));
-            // En celular: dos toques rápidos
-            let ultimoToque = 0;
-            tarjeta.addEventListener('touchend', e => {
-                const ahora = Date.now();
-                if (ahora - ultimoToque < 350) { e.preventDefault(); abrirDetalle(tarjeta.dataset.detalle); ultimoToque = 0; }
-                else ultimoToque = ahora;
-            });
+            tarjeta.addEventListener('click', () => abrirDetalle(tarjeta.dataset.detalle));
             // Con teclado: Enter o espacio
             tarjeta.addEventListener('keydown', e => {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirDetalle(tarjeta.dataset.detalle); }
