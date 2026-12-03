@@ -609,16 +609,15 @@
         .ventajas i { color: #a240ff; font-size: 17px; }
         .portada-video { width: 50%; display: flex; flex-direction: column; justify-content: center; padding: 40px 50px 40px 10px; }
         .portada-video .video-marco { position: relative; margin: 0; border: 6px solid white; box-shadow: 0 24px 60px rgba(76, 29, 149, 0.25); }
-        .portada-video .reproducir { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 26px; background: rgba(30, 10, 50, 0.18); border: none; cursor: pointer; transition: background .2s ease; }
-        .portada-video .reproducir:hover { background: rgba(30, 10, 50, 0.3); }
-        .portada-video .reproducir span { display: inline-flex; align-items: center; gap: 8px; background: #a240ff; color: white; font-size: 17px; font-weight: bold; padding: 14px 24px; border-radius: 999px; box-shadow: 0 10px 30px rgba(162, 64, 255, 0.45); }
-        .portada-video .reproducir i { font-size: 26px; }
+        .portada-video .sonido { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(20, 8, 36, 0.7); color: white; border: none; font-size: 14px; font-weight: bold; padding: 8px 14px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(4px); }
+        .portada-video .sonido:hover { background: #a240ff; }
+        .portada-video .sonido i { font-size: 18px; }
         .portada-video small { text-align: center; color: #6b5b80; margin-top: 12px; font-size: 13px; }
         /* Tarjetas de «Todo lo que hace» más compactas */
         .servicios .servicio { padding: 20px 20px; }
         .servicios .servicio i { font-size: 30px; margin-bottom: 8px; }
         .servicios .servicio h3 { font-size: 18px; margin-bottom: 6px; }
-        @media (max-width: 800px) { .portada-video { width: 100%; padding: 0 25px 40px; } .portada-video .reproducir { padding-bottom: 12px; } .portada-video .reproducir span { font-size: 14px; padding: 9px 16px; } }
+        @media (max-width: 800px) { .portada-video { width: 100%; padding: 0 25px 40px; } }
 
         /* ---------- Celular ---------- */
         @media (max-width: 800px) {
@@ -670,8 +669,8 @@
         </div>
         <div class="portada-video">
             <div class="video-marco">
-                <video id="video-portada" src="video/miescuela_promo.mp4" data-video="Video de miescuela" poster="video/miescuela_portada.jpg" playsinline preload="metadata"></video>
-                <button type="button" class="reproducir" id="reproducir" data-evento="Portada: reproducir video" aria-label="Ver el video de 1 minuto"><span><i class='bx bx-play'></i> Ver video · 1 min</span></button>
+                <video id="video-portada" src="video/miescuela_promo.mp4" data-video="Video de miescuela (portada)" poster="video/miescuela_portada.jpg" autoplay muted loop playsinline preload="auto"></video>
+                <button type="button" class="sonido" id="activar-sonido" data-evento="Portada: activar sonido"><i class='bx bx-volume-full'></i> Activar sonido</button>
             </div>
             <small>miescuela por dentro, en menos de un minuto</small>
         </div>
@@ -867,14 +866,18 @@
 
         if (images.length > 1) setInterval(showNextImage, 3000);
 
-        // Video de la portada: un clic y se reproduce ahí mismo
+        // Video de la portada: empieza solo, sin sonido (los navegadores solo dejan así).
+        // Con «Activar sonido» vuelve al inicio con audio y controles.
         const vPortada = document.getElementById('video-portada');
-        document.getElementById('reproducir').addEventListener('click', e => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vPortada.removeAttribute('autoplay'); vPortada.pause(); vPortada.controls = true; }
+        document.getElementById('activar-sonido').addEventListener('click', e => {
             e.currentTarget.remove();
+            vPortada.muted = false;
+            vPortada.loop = false;
+            vPortada.currentTime = 0;
             vPortada.controls = true;
             vPortada.play();
         });
-
         // ---------- Detalle de cada servicio (doble clic) ----------
         const DETALLES = {
             direccion: {
